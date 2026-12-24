@@ -414,12 +414,14 @@
       color: #231E1B;
     }
 
-    /* 5. 纯净打印样式（隐藏导航栏、工具箱、计时按钮，只留清爽食谱） */
+    /* 5. 纯净打印 / 输出 PDF 样式（完整版 + 简易 1 页厨房卡模式） */
     @media print {
-      body { background: #fff !important; color: #000 !important; }
-      .topbar, .kt-fab, .kt-panel, .timer-btn, .recipe-quick-actions, .my-note-actions, .scaler-box, .ref-videos, footer {
+      @page { margin: 12mm; size: A4; }
+      body { background: #fff !important; color: #000 !important; font-size: 11pt !important; line-height: 1.5 !important; }
+      .topbar, .kt-fab, .kt-panel, .bgm-player, .timer-btn, .recipe-quick-actions, .my-note-actions, .scaler-box, .ref-videos, footer {
         display: none !important;
       }
+      .container { max-width: 100% !important; padding: 0 !important; }
       .layout { display: block !important; }
       .split-pane {
         max-height: none !important;
@@ -430,9 +432,62 @@
       .hero, .card, .alert-card {
         box-shadow: none !important;
         border: 1px solid #ccc !important;
+        padding: 12px 14px !important;
+        margin-bottom: 12px !important;
         break-inside: avoid;
       }
-      .mold-accordion { border: 1px solid #ccc !important; }
+      .mold-accordion { border: 1px solid #ccc !important; margin-bottom: 10px !important; }
+
+      /* 简易厨房版（print-simple）：浓缩成 1 页 A4，只留标题 + 当前换算配料 + 简明步骤，去大图与长解说 */
+      body.print-simple .hero {
+        grid-template-columns: 1fr !important;
+        padding: 8px 12px !important;
+        margin-bottom: 10px !important;
+        border: none !important;
+        border-bottom: 2px solid #231E1B !important;
+        border-radius: 0 !important;
+      }
+      body.print-simple .hero-img,
+      body.print-simple .hero-desc,
+      body.print-simple .hero-kicker,
+      body.print-simple .tip-box,
+      body.print-simple .note-banner,
+      body.print-simple .mold-accordion,
+      body.print-simple .my-note-wrap,
+      body.print-simple .timeline-bar,
+      body.print-simple table,
+      body.print-simple .card:has(table),
+      body.print-simple .card:has(.timeline-bar),
+      body.print-simple .card:has(.ref-videos) {
+        display: none !important;
+      }
+      body.print-simple .hero h1 { font-size: 18pt !important; margin-bottom: 2px !important; }
+      body.print-simple .hero-en { font-size: 10pt !important; margin-bottom: 6px !important; }
+      body.print-simple .stats { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
+      body.print-simple .stat { padding: 4px 6px !important; }
+      body.print-simple .stat-label { font-size: 8.5pt !important; }
+      body.print-simple .stat-val { font-size: 9.5pt !important; }
+      body.print-simple .layout {
+        display: grid !important;
+        grid-template-columns: 36% 62% !important;
+        gap: 12px !important;
+        align-items: start !important;
+      }
+      body.print-simple .card,
+      body.print-simple .alert-card {
+        padding: 8px 10px !important;
+        margin-bottom: 8px !important;
+      }
+      body.print-simple .card h2,
+      body.print-simple .alert-card h2 { font-size: 12pt !important; margin-bottom: 6px !important; }
+      body.print-simple .ing-item { padding: 3px 0 !important; font-size: 9.5pt !important; }
+      body.print-simple .ing-name-en,
+      body.print-simple .ing-alt-unit { font-size: 8pt !important; }
+      body.print-simple .watchout-list { gap: 4px !important; }
+      body.print-simple .watchout-list li { padding: 4px 7px !important; font-size: 8.8pt !important; }
+      body.print-simple .step-card { padding: 6px 8px !important; margin-bottom: 6px !important; break-inside: avoid; }
+      body.print-simple .step-title { font-size: 10.5pt !important; }
+      body.print-simple .step-body { font-size: 9.2pt !important; margin-bottom: 0 !important; }
     }
   `;
 
@@ -515,22 +570,35 @@
   window.playKitchenBell = playKitchenBell;
 
   /* =========================================================
-   * 2.5 食谱页自动注入「🖨️ 打印纯净食谱」+「🔗 分享链接」按钮
+   * 2.5 食谱页自动注入「📄 简易版打印/PDF」+「🖨️ 完整版打印/PDF」+「🔗 分享链接」
    * ========================================================= */
   const heroStats = document.querySelector(".hero .stats");
   if (heroStats) {
     const bar = document.createElement("div");
     bar.className = "recipe-quick-actions";
     bar.innerHTML = `
-      <button type="button" class="rqa-btn" id="rqaPrintBtn">🖨️ 打印食谱 Print</button>
+      <button type="button" class="rqa-btn" id="rqaPrintSimpleBtn" title="浓缩为 1 页 A4 简易厨房卡（打印窗选“另存为 PDF”即可输出 PDF）">📄 简易版打印 / PDF</button>
+      <button type="button" class="rqa-btn" id="rqaPrintFullBtn" title="含成品图、模具建议、原理解说与替代食材（打印窗选“另存为 PDF”即可导出）">🖨️ 完整版打印 / PDF</button>
       <button type="button" class="rqa-btn" id="rqaShareBtn">🔗 分享链接 Share</button>
     `;
     heroStats.insertAdjacentElement("afterend", bar);
 
-    document.getElementById("rqaPrintBtn").addEventListener("click", () => {
-      document.querySelectorAll("details.mold-accordion").forEach(d => { d.open = true; });
+    function triggerPrint(isSimple) {
+      document.body.classList.toggle("print-simple", isSimple);
+      if (!isSimple) {
+        document.querySelectorAll("details.mold-accordion").forEach(d => { d.open = true; });
+      }
+      const cleanup = () => {
+        document.body.classList.remove("print-simple");
+        window.removeEventListener("afterprint", cleanup);
+      };
+      window.addEventListener("afterprint", cleanup);
       window.print();
-    });
+      setTimeout(cleanup, 1500);
+    }
+
+    document.getElementById("rqaPrintSimpleBtn").addEventListener("click", () => triggerPrint(true));
+    document.getElementById("rqaPrintFullBtn").addEventListener("click", () => triggerPrint(false));
 
     const shareBtn = document.getElementById("rqaShareBtn");
     shareBtn.addEventListener("click", async () => {
