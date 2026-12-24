@@ -11,7 +11,7 @@
   ];
 
   const STORAGE_KEY = "felix_kitchen_bgm_state_v1";
-  const DEFAULT_VOL = 0.42;
+  const DEFAULT_VOL = 0.16;
 
   const CSS = `
     .bgm-player {
@@ -201,10 +201,10 @@
 
   function fadeInVolume(targetVol) {
     clearInterval(fadeTimer);
-    audio.volume = 0.04;
+    audio.volume = 0.02;
     fadeTimer = setInterval(() => {
       if (audio.paused) { clearInterval(fadeTimer); return; }
-      const next = Math.min(targetVol, audio.volume + 0.04);
+      const next = Math.min(targetVol, audio.volume + 0.02);
       audio.volume = next;
       if (next >= targetVol) clearInterval(fadeTimer);
     }, 65);
