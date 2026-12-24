@@ -68,5 +68,22 @@ window.RECIPES_DATA = [
     youtubeUrl: "https://www.youtube.com/watch?v=32E7XMNyPMA",
     youtubeTitle: "法式玛德莲（3 部精选：柑橘香橙 / 常温经典 / 平价模具蜂蜜柠檬）",
     tags: ["常温小蛋糕", "高耸小肚脐 Hump", "焦化黄油", "免打发新手友好"]
+  },
+  {
+    id: "buttercake",
+    title: "南洋古早味经典牛油蛋糕（分蛋松软 / 糖油全蛋）",
+    titleEn: "Classic Moist Butter Cake / Kek Mentega",
+    originCode: "MY",
+    originName: "马来西亚 Malaysia",
+    subtitle: "满屋纯正牛油奶香、细密绵润不干噎！整合 4 部高口碑教学，一键切换「分蛋松软法」与「经典糖油法」及清新柠檬风味",
+    category: "蛋糕甜点 Cakes",
+    difficulty: "新手友好 Beginner",
+    totalTime: "操作 20 分钟 + 烘烤 45–50 分钟",
+    servings: "1 个 7–8 寸方模 · 200g 面粉",
+    image: "recipes/buttercake/cover.webp",
+    pageUrl: "recipes/buttercake/index.html",
+    youtubeUrl: "https://www.youtube.com/watch?v=d2S0uICHyWA",
+    youtubeTitle: "经典牛油蛋糕（4 部精选：分蛋松软 / Kathrine Kwa / Che Nom / 韩式柠檬）",
+    tags: ["古早味 Kek Mentega", "分蛋松软", "糖油法", "纯正奶香"]
   }
 ];
