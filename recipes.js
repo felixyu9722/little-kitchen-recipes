@@ -49,7 +49,7 @@ window.RECIPES_DATA = [
     image: "recipes/panettone/cover.webp",
     pageUrl: "recipes/panettone/index.html",
     youtubeUrl: "https://www.youtube.com/watch?v=UgUrbnVUGek",
-    youtubeTitle: "潘娜托尼（4 部参考教学：简易鲜橙版 & 传统 Biga 进阶版）",
+    youtubeTitle: "潘娜托尼（5 部参考教学：阿栗超简易版 / 鲜橙版 & 传统 Biga 进阶版）",
     tags: ["手撕拉丝 Cotton Crumb", "比加种 Biga", "鲜橙果干", "圣诞经典 Christmas"]
   },
   {
