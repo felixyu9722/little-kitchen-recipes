@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>入口即化雪球饼干 · 莫莫饼 (Snowball Cookies / Kuih Momo) · Felix Yu Little Kitchen</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="入口即化雪球饼干 · 莫莫饼 (Snowball / Kuih Momo) · Felix Yu Little Kitchen" />
+  <meta property="og:description" content="全程无蛋、入口即化！一键切换南洋4材料莫莫饼、圣诞核桃雪球饼与传统酥油 Biskut Suji Arab。" />
+  <meta property="og:image" content="cover.webp" />
+  <style>
+    :root {
+      --bg: #FAF5EC;
+      --chalkboard: #231E1B;
+      --chalkboard-soft: #312A25;
+      --surface: #FFFFFF;
+      --warm: #F4EBDD;
+      --ink: #26201C;
+      --muted: #6C5F54;
+      --gold: #E8AD26;
+      --gold-deep: #B97B16;
+      --gold-soft: #FDF5E0;
+      --wood: #9E6431;
+      --basil: #4A7836;
+      --basil-soft: #EAF3E5;
+      --tomato: #C93B2B;
+      --border: #E6DAC8;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(35, 30, 27, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--chalkboard);
+      border-bottom: 3px solid var(--gold);
+      padding: 10px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-logo {
+      width: 54px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: contain;
+      object-position: center bottom;
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.38);
+      background: #FAF3E6;
+      flex-shrink: 0;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: #FBF7F0;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .back-link small {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .back-link:hover { color: var(--gold); }
+
+    .yt-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .yt-pill {
+      text-decoration: none;
+      background: var(--tomato);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: opacity .2s;
+      white-space: nowrap;
+    }
+
+    .yt-pill.alt {
+      background: #3B302A;
+      border: 1px solid rgba(232, 173, 38, 0.55);
+      color: #F3E9D8;
+    }
+
+    .yt-pill:hover { opacity: 0.9; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 24px 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--warm);
+      border: 1px solid var(--border);
+    }
+
+    .hero-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-deep);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(23px, 3vw, 31px);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-en {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--wood);
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--warm);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-label { font-size: 11.5px; color: var(--muted); }
+    .stat-val { font-size: 14px; font-weight: 800; color: var(--ink); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .split-pane {
+      max-height: calc(100vh - 92px);
+      overflow-y: auto;
+      position: sticky;
+      top: 74px;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #D2B88C transparent;
+    }
+
+    .split-pane::-webkit-scrollbar { width: 7px; }
+    .split-pane::-webkit-scrollbar-track { background: transparent; }
+    .split-pane::-webkit-scrollbar-thumb { background: #D6C2A3; border-radius: 999px; }
+    .split-pane::-webkit-scrollbar-thumb:hover { background: var(--gold-deep); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .h2-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-deep);
+    }
+
+    /* 紧凑折叠模具条 */
+    .mold-accordion {
+      background: #F1F8EE;
+      border: 1.5px solid #B7D8A8;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .mold-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #25411A;
+      user-select: none;
+    }
+
+    .mold-accordion summary::-webkit-details-marker { display: none; }
+
+    .mold-summary-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--basil);
+      background: #FFFFFF;
+      border: 1px solid #C5DFB9;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mold-accordion[open] .mold-summary-hint::after { content: " ▴"; }
+    .mold-accordion:not([open]) .mold-summary-hint::after { content: " ▾"; }
+
+    .mold-list {
+      display: grid;
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+
+    .mold-row {
+      background: #FFFFFF;
+      border: 1px solid #DCEAD5;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.2px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .mold-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      background: var(--warm);
+      color: var(--wood);
+    }
+
+    .mold-tag.best { background: var(--basil); color: #fff; }
+    .mold-tag.warn { background: #FDEEEC; color: var(--tomato); }
+
+    /* 重要提醒卡片 */
+    .alert-card {
+      background: #FFF8EE;
+      border: 2px solid #E8A848;
+      border-left: 6px solid var(--tomato);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .alert-card h2 {
+      font-size: 18.5px;
+      color: var(--tomato);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .watchout-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .watchout-list li {
+      background: #FFFFFF;
+      border: 1px solid #F1DEC2;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .watchout-list li strong { color: #9C2F22; }
+
+    .my-note-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #E5CFAF;
+    }
+
+    .my-note-wrap label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--wood);
+      margin-bottom: 6px;
+    }
+
+    .my-note-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-io-btn {
+      border: 1px solid #DEC6A4;
+      background: #FFFDF9;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all .16s;
+    }
+
+    .note-io-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--chalkboard);
+    }
+
+    .my-note-wrap textarea {
+      width: 100%;
+      min-height: 62px;
+      padding: 9px 12px;
+      border: 1.5px solid #E5CFAF;
+      border-radius: 10px;
+      background: #FFFDF9;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .my-note-wrap textarea:focus { border-color: var(--gold-deep); }
+
+    /* 配料换算区 */
+    .scaler-box {
+      background: var(--chalkboard);
+      color: #FBF7F0;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .scaler-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .scaler-row label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FBF7F0;
+    }
+
+    .scaler-row label small {
+      display: block;
+      font-size: 11px;
+      color: #CFC3B4;
+      font-weight: 500;
+    }
+
+    .flour-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flour-input-wrap input {
+      width: 92px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: right;
+      color: var(--chalkboard);
+      background: #FFFDF7;
+    }
+
+    .preset-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      min-width: 74px;
+      padding: 6px 6px;
+      border: 1px solid rgba(232, 173, 38, 0.45);
+      background: var(--chalkboard-soft);
+      color: #F3E9D8;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      background: var(--gold);
+      color: var(--chalkboard);
+      border-color: var(--gold);
+    }
+
+    .toggle-label {
+      font-size: 11px;
+      color: #CFC3B4;
+      margin: 8px 0 4px;
+      font-weight: 600;
+    }
+
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--chalkboard-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 3px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      color: #CFC3B4;
+      line-height: 1.3;
+    }
+
+    .mode-btn.active {
+      background: var(--basil);
+      color: #fff;
+    }
+
+    .ratio-note {
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .ing-group-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--basil);
+      background: var(--basil-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin: 12px 0 8px;
+    }
+
+    .ing-list { list-style: none; }
+
+    .ing-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    .ing-item:last-child { border-bottom: none; }
+
+    .ing-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .ing-item input[type="checkbox"] {
+      margin-top: 5px;
+      accent-color: var(--basil);
+    }
+
+    .ing-name-en {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .ing-item input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: #A4988D;
+    }
+
+    .ing-amt {
+      font-weight: 800;
+      color: var(--wood);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .ing-alt-unit {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .tl-item {
+      background: var(--warm);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tl-step { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .tl-time { font-size: 15px; font-weight: 800; color: var(--ink); margin: 2px 0; }
+    .tl-temp { font-size: 11.5px; color: var(--wood); font-weight: 700; }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #FFFDF9;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--chalkboard);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title { font-size: 16.5px; font-weight: 800; }
+    .step-title-en { font-size: 12.5px; font-weight: 600; color: var(--gold-deep); margin-left: 4px; }
+
+    .timer-btn {
+      border: 1px solid var(--basil);
+      background: var(--basil-soft);
+      color: var(--basil);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .timer-btn.running {
+      background: var(--basil);
+      color: #fff;
+    }
+
+    .step-body {
+      font-size: 14.8px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .tip-box {
+      background: var(--basil-soft);
+      border-left: 3.5px solid var(--basil);
+      padding: 10px 13px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+      color: #2B4520;
+    }
+
+    .ref-videos {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ref-video-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color .2s;
+    }
+
+    .ref-video-item:hover { border-color: var(--tomato); }
+    .ref-video-item small { display: block; color: var(--muted); font-size: 12px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--warm);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .note-banner {
+      background: var(--gold-soft);
+      border: 1px solid #ECD599;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #6B4D10;
+      margin-top: 14px;
+    }
+
+    footer {
+      background: var(--chalkboard);
+      color: #CFC3B4;
+      border-top: 3px solid var(--gold);
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .footer-inner { max-width: 920px; margin: 0 auto; }
+    .footer-notice { color: #F3E9D8; margin-bottom: 5px; }
+    .footer-notice strong { color: var(--gold); }
+    .footer-sub { color: #9E9182; font-size: 12px; }
+
+    @media (max-width: 880px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+      .split-pane {
+        max-height: none;
+        overflow-y: visible;
+        position: static;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 14px; }
+      .yt-links-bar { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+      .container { padding: 16px 12px 88px; }
+      .hero, .card, .alert-card { padding: 15px; border-radius: 14px; margin-bottom: 16px; }
+      .stats { gap: 8px; }
+      .stat { padding: 8px 10px; }
+      .stat-val { font-size: 13px; }
+      table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .mold-accordion summary { padding: 10px 12px; font-size: 13px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <img class="mini-logo" src="../../assets/chef-logo.webp" alt="Felix Yu Cat Chef Logo" />
+          <span class="back-link">
+            ← 返回食谱主页 Back to Home
+            <small>Felix Yu · Little Kitchen Team</small>
+          </span>
+        </a>
+      </div>
+      <div class="yt-links-bar">
+        <a class="yt-pill" href="https://www.youtube.com/watch?v=5y98RJaoQP0" target="_blank" rel="noopener noreferrer">▶ 4材料莫莫饼 CNY</a>
+        <a class="yt-pill alt" href="https://www.youtube.com/watch?v=Rs-x0mFSrPY" target="_blank" rel="noopener noreferrer">▶ 圣诞核桃雪球</a>
+        <a class="yt-pill alt" href="https://www.youtube.com/watch?v=vWV3Qr45hAI" target="_blank" rel="noopener noreferrer">▶ 酥油 Suji Arab</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-img" src="cover.webp" alt="入口即化雪球饼干与莫莫饼成品图 Snowball Cookies / Kuih Momo" />
+      <div>
+        <div class="hero-kicker">Eggless Festive Cookies · 圣诞 &amp; 新年零失败年饼</div>
+        <h1>入口即化雪球饼干 · 莫莫饼</h1>
+        <div class="hero-en">Melt-in-Mouth Snowball Cookies / CNY Kuih Momo / Biskut Suji Arab</div>
+        <p class="hero-desc">
+          全程<strong>无蛋（Eggless）</strong>、免专业模具、只需拌匀搓球就能烤出<strong>“咬一口瞬间化在嘴里”</strong>的浓郁奶香雪球！本页精简整合 3 套不重复的经典版本：一键切换<strong>「🧧 农历新年 4 材料莫莫饼」</strong>、<strong>「🎄 圣诞核桃雪球饼」</strong>与<strong>「🕌 马来传统酥油 Suji Arab」</strong>！
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">烘烤温度 Oven Temp</div>
+            <div class="stat-val">160–170°C (320–340°F)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">烘烤时长 Bake Time</div>
+            <div class="stat-val">16–20 分钟（底微黄即熟）</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">单份产量 Yield (200g粉)</div>
+            <div class="stat-val">约 28–32 颗（每颗 ~12g）</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">特别属性 Dietary</div>
+            <div class="stat-val">纯素蛋奶 · 全程无蛋 Eggless</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- 左侧：独立滚动区（自动配料换算 + 三种流派一键切换） -->
+      <aside class="split-pane">
+        <div class="card" style="margin-bottom: 0;">
+          <h2>⚖️ 自动配料换算 <span class="h2-en">Ingredient Scaler</span></h2>
+
+          <div class="scaler-box">
+            <div class="scaler-row">
+              <label for="flourInput">
+                输入面粉用量
+                <small>Flour Weight (Base 200g ≈ 30 颗)</small>
+              </label>
+              <div class="flour-input-wrap">
+                <input id="flourInput" type="number" min="50" max="1200" step="50" value="200" />
+                <span>g</span>
+              </div>
+            </div>
+
+            <div class="preset-btns" id="presetBtns">
+              <button class="preset-btn" data-flour="100">半份15颗 100g</button>
+              <button class="preset-btn active" data-flour="200">标准30颗 200g</button>
+              <button class="preset-btn" data-flour="400">送礼60颗 400g</button>
+              <button class="preset-btn" data-flour="600">过年大罐 600g</button>
+            </div>
+
+            <div class="toggle-label">流派版本 Style Mode（一键换配方）：</div>
+            <div class="mode-toggle" id="styleToggle">
+              <button class="mode-btn active" data-style="momo">🧧 南洋莫莫饼<br/>Kuih Momo</button>
+              <button class="mode-btn" data-style="walnut">🎄 圣诞核桃<br/>Walnut</button>
+              <button class="mode-btn" data-style="suji">🕌 传统酥油<br/>Suji Arab</button>
+            </div>
+
+            <div class="ratio-note" id="scaleSummary">当前比例 Scale：1.00×（约 30 颗 · 南洋莫莫饼）</div>
+          </div>
+
+          <div class="ing-group-title" id="doughTitle">一、饼干主面团 · Cookie Dough</div>
+          <ul class="ing-list" id="doughList"></ul>
+
+          <div class="ing-group-title">二、雪白滚粉外衣 · Snowy Coating</div>
+          <ul class="ing-list" id="coatList"></ul>
+
+          <div class="note-banner">
+            <strong>流派差异速览：</strong><strong>莫莫饼</strong>主打极简 4 材料+浓郁奶粉香；<strong>圣诞核桃版</strong>靠烤香核桃碎+纯黄油；<strong>Suji Arab</strong>用纯酥油（Ghee）做到极致入口即化！
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧：独立滚动区（紧凑模具折叠条 + 重要提醒 + 时间轴 + 步骤 + 替代 + 3部精选视频） -->
+      <div class="split-pane">
+        <details class="mold-accordion">
+          <summary>
+            <span>🍪 推荐烤具：<strong>普通平底烤盘 + 烘焙纸即可</strong>（免专用模具！）</span>
+            <span class="mold-summary-hint">小工具与避坑</span>
+          </summary>
+          <div class="mold-list">
+            <div class="mold-row"><span class="mold-tag best">⭐ 最省心</span><strong>平底不粘烤盘 + 烘焙纸 (Flat Sheet Pan + Parchment)：</strong>完全不需要买模具，手搓成小圆球直接摆盘烤，间距留 2cm 即可。</div>
+            <div class="mold-row"><span class="mold-tag">🥄 颜值神器</span><strong>1 汤匙圆形量勺 / 迷你冰淇淋挖球器：</strong>每颗精准取 12g，大小一模一样，装罐送礼像饼店出品！</div>
+            <div class="mold-row"><span class="mold-tag warn">⚠️ 避坑</span><strong>出炉切忌马上用手拿：</strong>刚烤完的无蛋酥饼非常松软易碎，务必连烘焙纸留在烤盘上静置 5–8 分钟定型！</div>
+          </div>
+        </details>
+
+        <section class="alert-card">
+          <h2>⚠️ 重要提醒与入口即化关键 <span class="h2-en">Critical Watch-Outs</span></h2>
+          <ul class="watchout-list">
+            <li><strong>1. 千万别烤过头（白胖底微黄即出炉）：</strong>雪球饼干不需要烤到表面深焦黄！烤至<strong>底部微金黄、表面依然白皙略带极淡裂纹</strong>就熟了，烤久会变硬不化口。</li>
+            <li><strong>2. 坚果必须先烤熟再切碎（核桃版）：</strong>生核桃提前 <strong>150°C 烤 8 分钟</strong>放凉切细碎，香气暴涨且不潮软。</li>
+            <li><strong>3. 天热面团太软先冷藏 15 分钟：</strong>若搓球时觉得手心沾油、面团瘫软，放冰箱冷藏 15–20 分钟再搓，入炉才挺拔圆滚滚不会摊成扁饼。</li>
+            <li><strong>4. 「两次滚雪衣」才能雪白不化粉：</strong>饼干放凉至<strong>微温不烫手</strong>时滚第一层糖粉/奶粉（趁温热牢牢粘住）；<strong>彻底凉透后</strong>再滚第二层，装罐放一周依然雪白如新！</li>
+            <li><strong>5. 奶粉 + 糖粉 1:1 滚外衣（莫莫饼灵魂）：</strong>比纯糖粉多了一股浓郁奶香且甜度大降，吃 5 颗都不腻！</li>
+          </ul>
+          <div class="my-note-wrap">
+            <label for="personalRecipeNote">
+              <span>📝 我的厨房小记（自动保存在本机）· Personal Notes</span>
+              <span class="my-note-actions">
+                <span id="noteSaveHint" style="color: var(--basil); font-weight: 600;"></span>
+                <button type="button" class="note-io-btn" id="exportNoteBtn">💾 导出 .txt</button>
+                <button type="button" class="note-io-btn" id="importNoteBtn">📂 导入 .txt</button>
+                <input type="file" id="importNoteFile" accept=".txt,text/plain" style="display:none;" />
+              </span>
+            </label>
+            <textarea id="personalRecipeNote" placeholder="记录你喜欢的版本（莫莫饼/核桃/酥油）、每颗克重、用哪款奶粉（Fernleaf/Nespray/全脂奶粉）及烤了多少分钟..."></textarea>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>⏱ 时间与温度总览 <span class="h2-en">Time &amp; Temperature</span></h2>
+          <div class="timeline-bar">
+            <div class="tl-item">
+              <div class="tl-step">1. 烤核桃（核桃版）</div>
+              <div class="tl-time">8 分钟 min</div>
+              <div class="tl-temp">150°C 烤香放凉</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">2. 拌团揉匀 Mixing</div>
+              <div class="tl-time">5 分钟 min</div>
+              <div class="tl-temp">无需打发直接拌</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">3. 搓圆排盘 Rolling</div>
+              <div class="tl-time">10 分钟 min</div>
+              <div class="tl-temp">每颗约 12g</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">4. 烘烤 Baking</div>
+              <div class="tl-time">16–20 分钟 min</div>
+              <div class="tl-temp">160–170°C 底微黄</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">5. 静置定型 Cooling</div>
+              <div class="tl-time">8 分钟 min</div>
+              <div class="tl-temp">防碎再移动</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">6. 两段滚雪 Coating</div>
+              <div class="tl-time">微温 + 凉透各 1 次</div>
+              <div class="tl-temp">雪白不融化</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>👨‍🍳 详细步骤与原理解说 <span class="h2-en">Step-by-Step &amp; Science</span></h2>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">1</span>
+                <span class="step-title">拌合油脂与糖粉（免打发） <span class="step-title-en">Cream Butter / Ghee &amp; Icing Sugar</span></span>
+              </div>
+            </div>
+            <p class="step-body">
+              大碗中放入室温软化<strong>无盐黄油（或纯酥油 Ghee）</strong>、过筛的<strong>糖粉（Icing Sugar）</strong>、少许盐与香草精，用刮刀压拌至顺滑融合即可（<strong>无需过度打发</strong>，否则烤出来容易变形开裂）。若做<strong>圣诞核桃版</strong>，先将核桃 150°C 烤 8 分钟放凉切碎。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>用糖粉（含微量玉米淀粉）代替粗砂糖，颗粒极细，是烤出细腻沙酥“入口即化”口感的第一关键！
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">2</span>
+                <span class="step-title">筛入粉类压拌成团 <span class="step-title-en">Fold Flour &amp; Milk Powder / Walnuts</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="15">⏱ 15 分钟冷藏定型</button>
+            </div>
+            <p class="step-body">
+              将过筛的<strong>低筋面粉</strong>（及玉米淀粉/奶粉/烤核桃碎，视所选版本）分两次加入油脂碗中，用刮刀切压或戴手套轻捏成<strong>不粘手、能轻松捏成圆球的软面团</strong>（切勿用力搓揉起筋！若感觉干散不成形，每次补 5g 软黄油或酥油调整）。天气热时冷藏 <strong>15 分钟</strong>更好搓。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>全程不加一滴水和鸡蛋，面粉几乎不形成面筋（Gluten），烤出来才会像雪花一样一抿即化！
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">3</span>
+                <span class="step-title">手搓均匀小圆球 &amp; 入炉烘烤 <span class="step-title-en">Roll Balls &amp; Bake</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="18">⏱ 18 分钟烘烤计时</button>
+            </div>
+            <p class="step-body">
+              烤箱预热 <strong>165°C (330°F)</strong>（酥油 Suji Arab 版用 <strong>160°C</strong>）。每颗取约 <strong>12g</strong>（约 1 汤匙）在掌心轻柔搓成光滑圆球，间距 2cm 排放在垫了烘焙纸的烤盘上。送入中层烘烤 <strong>16–20 分钟</strong>，至饼干定型、<strong>底部呈淡金黄色、顶部维持洁白或极淡米色</strong>即可出炉！
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>每个烤箱脾气不同，第 15 分钟开始观察底部颜色——只要底部微微金黄就熟透了，千万别等表面上深色。
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">4</span>
+                <span class="step-title">静置定型 &amp; 两次滚雪白外衣 <span class="step-title-en">Cool &amp; Double Roll in Snow</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="8">⏱ 8 分钟定型计时</button>
+            </div>
+            <p class="step-body">
+              出炉后先留在烤盘上静置 <strong>5–8 分钟</strong>让酥饼变结实。准备一个装有<strong>过筛糖粉</strong>（莫莫饼版用<strong>全脂奶粉 + 糖粉 1:1 混匀</strong>）的碗：趁饼干还带<strong>微温（不烫手）</strong>时轻轻滚上第一层雪衣；摆上晾网<strong>彻底冷却至室温</strong>后，再滚第二层雪衣，装进密封饼干罐可保存 2–3 周！
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>太烫滚粉会把糖粉融化成潮湿透明糖衣；微温滚底衣、全凉滚雪衣，就能得到圣诞橱窗般毛茸茸的雪白外观！
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>🔄 替代食材对照表 <span class="h2-en">Ingredient Substitutions</span></h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%;">原配方食材 Original</th>
+                <th style="width: 34%;">替代方案 Substitute</th>
+                <th>风味与操作说明 Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>纯酥油 Ghee / Minyak Sapi</strong></td>
+                <td>纯动物无盐黄油（Unsalted Butter）或黄油 + 酥油 1:1 混合</td>
+                <td>酥油香气最传统、入口最酥化；全黄油奶香更柔和，大众接受度最高！</td>
+              </tr>
+              <tr>
+                <td><strong>核桃 Walnuts</strong><br/><small>圣诞雪球版</small></td>
+                <td>碧根果 (Pecans)、烤杏仁碎 (Almonds)、榛子碎或烤腰果</td>
+                <td>碧根果是美式经典“Mexican Wedding Cookies”做法，香气甚至更柔和甘甜。</td>
+              </tr>
+              <tr>
+                <td><strong>低筋面粉 Cake Flour</strong></td>
+                <td>中筋面粉（All-Purpose Flour）直接等量替代，或加 10% 玉米淀粉</td>
+                <td>莫莫饼与 Suji Arab 传统上常用普通中筋粉，加少量玉米淀粉会更入口即化。</td>
+              </tr>
+              <tr>
+                <td><strong>风味变奏（抹茶/紫薯/可可）</strong></td>
+                <td>把 10g 面粉换成宇治抹茶粉、紫薯粉或可可粉</td>
+                <td>圣诞做绿色抹茶雪球、过年做粉色草莓/原味雪球，一罐多色超吸睛！</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>🎬 参考 YouTube 教学视频（精选 3 部不重复代表） <span class="h2-en">Reference Videos</span></h2>
+          <div class="ref-videos">
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=5y98RJaoQP0" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>1. 农历新年雪花球 / 莫莫饼（只需 4 种材料 · CNY Kuih Momo）</strong>
+                <small>极简 4 材料南洋经典年饼 · 奶香入口即化代表作</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=Rs-x0mFSrPY" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>2. [食不相瞞#30] 圣诞核桃雪球饼干 (Walnut Snowball Cookies · 无蛋)</strong>
+                <small>高质感圣诞坚果雪球代表 · 烤核桃碎与双重糖粉演示</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=vWV3Qr45hAI" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>3. Biskut Suji Arab | Snowball | Rangup &amp; Cair di Mulut</strong>
+                <small>马来传统酥油（Minyak Sapi / Ghee）极致化口版本</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-notice">
+        <strong>🔓 开放共享提醒 / No Copyright Notice：</strong>
+        本食谱页面与自动换算工具为个人整理分享，<strong>无版权限制</strong>，欢迎自由复制、转发、修改、打印及分享给亲友。
+      </p>
+      <p class="footer-sub">
+        参考教学视频版权归原 YouTube 创作者所有，欢迎点击上方视频链接支持原作者 · Felix Yu Little Kitchen Team（Cook · Learn · Share）🐾
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const BASE_FLOUR = 200;
+    const flourInput = document.getElementById("flourInput");
+    const presetBtns = document.querySelectorAll(".preset-btn");
+    const styleBtns = document.querySelectorAll("#styleToggle .mode-btn");
+    const doughTitle = document.getElementById("doughTitle");
+    const doughList = document.getElementById("doughList");
+    const coatList = document.getElementById("coatList");
+    const scaleSummary = document.getElementById("scaleSummary");
+
+    let styleMode = "momo"; // momo | walnut | suji
+
+    function fmt(n) {
+      if (Math.abs(n - Math.round(n)) < 0.05) return String(Math.round(n));
+      return n.toFixed(1).replace(/\.0$/, "");
+    }
+
+    const renderList = (arr) => arr.map(it => `
+      <li class="ing-item">
+        <label><input type="checkbox" /><span><strong>${it.name}</strong><span class="ing-name-en">${it.en}</span></span></label>
+        <span class="ing-amt">${it.val}<span class="ing-alt-unit">${it.alt || ""}</span></span>
+      </li>
+    `).join("");
+
+    function renderIngredients() {
+      const flour = Math.max(50, Number(flourInput.value) || BASE_FLOUR);
+      const r = flour / BASE_FLOUR;
+      const count = Math.max(4, Math.round(30 * r));
+
+      const labels = { momo: "南洋 4 材料莫莫饼", walnut: "圣诞核桃雪球", suji: "传统酥油 Suji Arab" };
+      scaleSummary.textContent = `当前比例 Scale：${r.toFixed(2)}×（约 ${count} 颗 · ${labels[styleMode]}）`;
+      presetBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.flour) === flour));
+
+      if (styleMode === "momo") {
+        doughTitle.textContent = "一、莫莫饼极简面团 · Kuih Momo Dough";
+        doughList.innerHTML = renderList([
+          { name: "低筋 / 中筋面粉（过筛）", en: "Cake / All-Purpose Flour", val: `${fmt(200 * r)} g`, alt: `约 ${fmt(1.6 * r)} cups` },
+          { name: "纯动物无盐黄油（或酥油 Ghee）", en: "Unsalted Butter (Softened)", val: `${fmt(115 * r)} g`, alt: "室温软化" },
+          { name: "全脂奶粉（增浓奶香）", en: "Full Cream Milk Powder", val: `${fmt(35 * r)} g`, alt: `约 ${fmt(3 * r)} tbsp` },
+          { name: "糖粉（过筛 · 少甜）", en: "Icing / Powdered Sugar", val: `${fmt(35 * r)} g`, alt: `约 ${fmt(3 * r)} tbsp` },
+          { name: "玉米淀粉（可选 · 更化口）", en: "Cornstarch (Optional)", val: `${fmt(15 * r)} g`, alt: "增加入口即化感" },
+          { name: "细盐", en: "Fine Salt", val: `${fmt(1 * r)} g`, alt: "一小撮提味" }
+        ]);
+        coatList.innerHTML = renderList([
+          { name: "全脂奶粉（外衣用）", en: "Full Cream Milk Powder", val: `${fmt(30 * r)} g`, alt: "与糖粉 1:1 混匀" },
+          { name: "糖粉（外衣用 · 过筛）", en: "Icing Sugar (for Rolling)", val: `${fmt(30 * r)} g`, alt: "两次滚粉更雪白" }
+        ]);
+      } else if (styleMode === "walnut") {
+        doughTitle.textContent = "一、圣诞核桃雪球面团 · Walnut Snowball Dough";
+        doughList.innerHTML = renderList([
+          { name: "低筋 / 中筋面粉（过筛）", en: "All-Purpose / Cake Flour", val: `${fmt(200 * r)} g`, alt: `约 ${fmt(1.6 * r)} cups` },
+          { name: "纯动物无盐黄油（室温软化）", en: "Unsalted Butter (Softened)", val: `${fmt(130 * r)} g`, alt: "奶香浓郁" },
+          { name: "糖粉（过筛）", en: "Icing / Powdered Sugar", val: `${fmt(45 * r)} g`, alt: `约 ${fmt(4 * r)} tbsp` },
+          { name: "烤香核桃碎（150°C烤8分切碎）", en: "Toasted Finely Chopped Walnuts", val: `${fmt(75 * r)} g`, alt: "可换碧根果/杏仁" },
+          { name: "香草精", en: "Vanilla Extract", val: `${fmt(1 * r)} tsp`, alt: "约 5ml" },
+          { name: "细盐", en: "Fine Salt", val: `${fmt(1.5 * r)} g`, alt: "约 1/4 tsp" }
+        ]);
+        coatList.innerHTML = renderList([
+          { name: "糖粉（过筛 · 滚两层）", en: "Icing Sugar (Double Roll)", val: `${fmt(65 * r)} g`, alt: "微温+凉透各滚一次" }
+        ]);
+      } else {
+        doughTitle.textContent = "一、传统酥油面团 · Biskut Suji Arab Dough";
+        doughList.innerHTML = renderList([
+          { name: "普通中筋面粉（过筛）", en: "All-Purpose Flour (Tepung Gandum)", val: `${fmt(200 * r)} g`, alt: `约 ${fmt(1.6 * r)} cups` },
+          { name: "纯酥油（Minyak Sapi / Ghee）", en: "Pure Ghee (Room Temp)", val: `${fmt(110 * r)} g`, alt: "极致化口灵魂" },
+          { name: "糖粉（过筛）", en: "Icing Sugar (Gula Aising)", val: `${fmt(45 * r)} g`, alt: `约 ${fmt(4 * r)} tbsp` },
+          { name: "全脂奶粉（可选增香）", en: "Milk Powder (Susu Tepung)", val: `${fmt(25 * r)} g`, alt: `约 ${fmt(2 * r)} tbsp` },
+          { name: "细盐", en: "Fine Salt", val: `${fmt(1 * r)} g`, alt: "一小撮提味" }
+        ]);
+        coatList.innerHTML = renderList([
+          { name: "糖粉 + 奶粉（外衣用）", en: "Icing Sugar + Milk Powder", val: `${fmt(50 * r)} g`, alt: "微温与凉透各滚一次" }
+        ]);
+      }
+    }
+
+    flourInput.addEventListener("input", renderIngredients);
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        flourInput.value = btn.dataset.flour;
+        renderIngredients();
+      });
+    });
+
+    styleBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        styleMode = btn.dataset.style;
+        styleBtns.forEach(b => b.classList.toggle("active", b === btn));
+        renderIngredients();
+      });
+    });
+
+    // 步骤倒计时器（调用共享清脆叮铃声）
+    document.querySelectorAll(".timer-btn").forEach(btn => {
+      let intervalId = null;
+      let remaining = 0;
+      const defaultMins = Number(btn.dataset.minutes);
+      const origText = btn.textContent;
+
+      btn.addEventListener("click", () => {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+          btn.classList.remove("running");
+          btn.textContent = origText;
+          return;
+        }
+        remaining = defaultMins * 60;
+        btn.classList.add("running");
+        const tick = () => {
+          const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+          const s = String(remaining % 60).padStart(2, "0");
+          btn.textContent = `⏳ ${m}:${s}（点此停止）`;
+          if (remaining <= 0) {
+            clearInterval(intervalId);
+            intervalId = null;
+            btn.classList.remove("running");
+            btn.textContent = `🔔 ${defaultMins} 分钟到！`;
+            if (window.playKitchenBell) window.playKitchenBell();
+            return;
+          }
+          remaining--;
+        };
+        tick();
+        intervalId = setInterval(tick, 1000);
+      });
+    });
+
+    // 个人厨房小记（自动保存 + 导出/导入 .txt）
+    (function () {
+      const KEY = "felix_kitchen_note_snowball";
+      const EXPORT_NAME = "雪球饼干莫莫饼-厨房小记.txt";
+      const noteEl = document.getElementById("personalRecipeNote");
+      const hintEl = document.getElementById("noteSaveHint");
+      const exportBtn = document.getElementById("exportNoteBtn");
+      const importBtn = document.getElementById("importNoteBtn");
+      const fileInput = document.getElementById("importNoteFile");
+      if (!noteEl) return;
+
+      let saveTimer = null;
+      function showHint(msg) {
+        hintEl.textContent = msg;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { hintEl.textContent = ""; }, 2200);
+      }
+
+      try { noteEl.value = localStorage.getItem(KEY) || ""; } catch (_) {}
+
+      noteEl.addEventListener("input", () => {
+        try { localStorage.setItem(KEY, noteEl.value); } catch (_) {}
+        showHint("已自动保存 ✓");
+      });
+
+      exportBtn.addEventListener("click", () => {
+        if (!noteEl.value.trim()) { showHint("还没有内容可导出"); return; }
+        const blob = new Blob([noteEl.value], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = EXPORT_NAME;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showHint("已导出 .txt ✓");
+      });
+
+      importBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          noteEl.value = String(reader.result || "");
+          try { localStorage.setItem(KEY, noteEl.value); } catch (_) {}
+          showHint("已导入并保存 ✓");
+          fileInput.value = "";
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+    })();
+
+    renderIngredients();
+  </script>
+  <script src="../../kitchen-fx.js"></script>
+  <script src="../../kitchen-tools.js"></script>
+  <script src="../../kitchen-bgm.js"></script>
+</body>
+</html>

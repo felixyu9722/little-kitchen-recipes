@@ -85,5 +85,22 @@ window.RECIPES_DATA = [
     youtubeUrl: "https://www.youtube.com/watch?v=d2S0uICHyWA",
     youtubeTitle: "经典牛油蛋糕（4 部精选：分蛋松软 / Kathrine Kwa / Che Nom / 韩式柠檬）",
     tags: ["古早味 Kek Mentega", "分蛋松软", "糖油法", "纯正奶香"]
+  },
+  {
+    id: "snowball",
+    title: "入口即化雪球饼干 · 莫莫饼（无蛋三版本）",
+    titleEn: "Melt-in-Mouth Snowball Cookies / Kuih Momo / Biskut Suji",
+    originCode: "MY",
+    originName: "马来西亚 Malaysia",
+    subtitle: "圣诞与农历新年通杀的超人气无蛋小饼干！一键切换「南洋4材料莫莫饼」「圣诞核桃雪球」「传统酥油 Suji Arab」三种经典做法",
+    category: "饼干甜点 Cookies",
+    difficulty: "零失败新手 Super Easy",
+    totalTime: "操作 15 分钟 + 烘烤 18–20 分钟",
+    servings: "约 30 颗 · 200g 面粉",
+    image: "recipes/snowball/cover.webp",
+    pageUrl: "recipes/snowball/index.html",
+    youtubeUrl: "https://www.youtube.com/watch?v=5y98RJaoQP0",
+    youtubeTitle: "雪球饼干 / 莫莫饼 / Biskut Suji Arab（精选 3 部不重复代表教学）",
+    tags: ["无蛋 Eggless", "入口即化", "新年年饼 CNY", "圣诞甜点 Christmas"]
   }
 ];
