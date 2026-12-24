@@ -199,10 +199,16 @@
       }
     }
 
+    .banner-intro {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+    }
+
     .banner-logo-badge {
       position: absolute;
       left: 22px;
-      bottom: -44px;
+      top: -102px;
       width: 198px;
       height: 146px;
       border-radius: 24px;
@@ -237,6 +243,11 @@
 
     .banner-caption strong {
       color: var(--gold);
+    }
+
+    .banner-tagline {
+      color: #C9B8A3;
+      font-size: 13.5px;
     }
 
     .container {
@@ -498,16 +509,98 @@
     }
 
     @media (max-width: 720px) {
-      .navbar-inner { flex-wrap: wrap; padding: 8px 14px; }
-      .nav-search { flex: 1 1 100%; }
-      .banner-section { padding: 12px 14px 20px; }
-      .banner-3d { aspect-ratio: 16 / 8; min-height: 175px; }
-      .banner-logo-3d { width: 82%; }
-      .banner-logo-badge { width: 132px; height: 98px; border-radius: 16px; left: 14px; bottom: -28px; border-width: 3px; }
-      .banner-caption { padding-left: 160px; font-size: 13px; }
+      .navbar {
+        position: relative;
+        border-bottom-width: 2px;
+      }
+      .navbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 14px 10px;
+        gap: 8px;
+      }
+      #chefClockMount { width: 100%; }
+      .nav-search { flex: 1 1 auto; }
+      .nav-search input {
+        padding: 8px 14px 8px 34px;
+        font-size: 13px;
+        border-width: 1px;
+        border-color: rgba(232, 173, 38, 0.28);
+      }
+      .banner-section { padding: 12px 14px 16px; }
+      .banner-3d {
+        aspect-ratio: 2.35 / 1;
+        min-height: 142px;
+        border-radius: 16px;
+        border-width: 1.5px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      }
+      .banner-logo-3d { width: 88%; }
+      .banner-intro {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(232, 173, 38, 0.22);
+        border-radius: 14px;
+      }
+      .banner-logo-badge {
+        position: static;
+        width: 82px;
+        height: 60px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border-width: 2px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      }
+      .banner-caption {
+        margin: 0;
+        padding-left: 0;
+        min-height: 0;
+        font-size: 12.5px;
+        line-height: 1.5;
+        gap: 4px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .banner-tagline {
+        font-size: 11.5px;
+        color: #C9B596;
+      }
       .container { padding: 0 14px; }
-      .grid { grid-template-columns: 1fr; gap: 18px; padding-bottom: 84px; }
+      .toolbar { margin: 16px 0 14px; gap: 0; }
+      .filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        padding: 2px 0 4px;
+        gap: 8px;
+      }
+      .filters::-webkit-scrollbar { display: none; }
+      .filter-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 7px 14px;
+        font-size: 13px;
+      }
+      .grid { grid-template-columns: 1fr; gap: 16px; padding-bottom: 36px; }
+      .card { border-radius: 16px; }
+      .card-thumb { aspect-ratio: 16 / 10; }
+      .card-cat { top: 10px; left: 10px; font-size: 11.5px; padding: 3px 10px; }
+      .card-origin { top: 10px; right: 10px; font-size: 11px; padding: 3px 9px 3px 6px; }
+      .card-body { padding: 15px 16px 16px; }
+      .card-title { font-size: 18px; }
+      .card-title-en { font-size: 12.5px; margin: 2px 0 6px; }
+      .card-sub { font-size: 13.5px; margin-bottom: 10px; }
+      .meta { gap: 8px; font-size: 12px; margin-bottom: 10px; }
+      .tags { margin-bottom: 14px; }
+      .actions .btn { padding: 9px 12px; font-size: 13.5px; }
       .toolbar-hint { display: none; }
+      footer { padding: 20px 16px calc(78px + env(safe-area-inset-bottom, 0px)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -533,13 +626,15 @@
         <div class="banner-vignette"></div>
         <img class="banner-logo-3d" src="assets/banner-title.webp" alt="Felix Yu Little Kitchen Team 3D Title" />
       </div>
+    </div>
+    <div class="banner-intro">
       <div class="banner-logo-badge" id="logoBadge3D" title="Felix Yu &amp; Cat Chef">
         <img src="assets/chef-logo.webp" alt="Felix Yu &amp; Cat Chef Logo" />
       </div>
-    </div>
-    <div class="banner-caption">
-      <span><strong>欢迎来到小厨房！</strong>系好围裙，和 Felix 还有喵大厨一起揉面、闻香，把热腾腾的好味道端上餐桌 🐾</span>
-      <span>👨‍🍳 小厨师今日开工 · Cook · Learn · Share</span>
+      <div class="banner-caption">
+        <span><strong>欢迎来到小厨房！</strong>系好围裙，和 Felix 还有喵大厨一起揉面、闻香，把热腾腾的好味道端上餐桌 🐾</span>
+        <span class="banner-tagline">👨‍🍳 小厨师今日开工 · Cook · Learn · Share</span>
+      </div>
     </div>
   </section>
 

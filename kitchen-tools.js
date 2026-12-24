@@ -351,12 +351,40 @@
     }
 
     @media (max-width: 640px) {
-      .chef-clock-widget { padding: 5px 10px 5px 8px; gap: 8px; }
+      .chef-clock-widget {
+        width: 100%;
+        padding: 6px 12px 6px 8px;
+        gap: 9px;
+        border-radius: 12px;
+        border-width: 1px;
+        border-color: rgba(232, 173, 38, 0.3);
+        background: rgba(255, 255, 255, 0.05);
+        box-shadow: none;
+      }
       .chef-clock-icon { width: 32px; height: 32px; font-size: 17px; }
-      .chef-clock-time { font-size: 14px; }
-      .chef-clock-date { font-size: 11.5px; }
-      .kt-fab { right: 14px; bottom: 14px; padding: 9px 14px; font-size: 13px; }
-      .kt-panel { right: 12px; bottom: 66px; width: calc(100vw - 24px); max-height: 76vh; }
+      .chef-clock-meta { flex: 1; min-width: 0; }
+      .chef-clock-greet { font-size: 11px; }
+      .chef-clock-main {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .chef-clock-time { font-size: 14.5px; }
+      .chef-clock-date { font-size: 11.5px; white-space: nowrap; }
+      .kt-fab {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        padding: 8px 13px;
+        font-size: 12.5px;
+        border-width: 2px;
+        box-shadow: 0 6px 18px rgba(185, 118, 22, 0.36), 0 2px 6px rgba(35, 30, 27, 0.16);
+      }
+      .kt-panel {
+        right: 12px;
+        bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        width: calc(100vw - 24px);
+        max-height: 76vh;
+      }
     }
 
     /* 4. 食谱页：一键打印 & 分享按钮栏 */
