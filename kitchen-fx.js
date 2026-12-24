@@ -1,7 +1,7 @@
 // Felix Yu · Little Kitchen Team — 点击空白处弹出厨房小工具动画特效
 (function () {
   const KITCHEN_ITEMS = ["🍳", "🔪", "🥄", "🥣", "🧂", "🥖", "🧄", "🌿", "🍅", "🔥", "🧁", "🐾"];
-  const INTERACTIVE_SELECTOR = "a, button, input, textarea, select, label, [role='button'], .kt-panel, .kt-fab, .chef-clock-widget";
+  const INTERACTIVE_SELECTOR = "a, button, input, textarea, select, label, [role='button'], .kt-panel, .kt-fab, .chef-clock-widget, .bgm-player";
 
   const style = document.createElement("style");
   style.textContent = `
