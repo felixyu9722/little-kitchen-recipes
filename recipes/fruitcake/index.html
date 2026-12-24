@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>酒香杂果牛油蛋糕 (Mixed Fruit Butter Cake) · Felix Yu Little Kitchen</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="酒香杂果牛油蛋糕（可选低糖/无酒精）· Felix Yu Little Kitchen" />
+  <meta property="og:description" content="奶香浓郁、杂果不沉底、不卡油，支持低糖版与朗姆香精无酒精替代。" />
+  <meta property="og:image" content="cover.webp" />
+  <style>
+    :root {
+      --bg: #FAF5EC;
+      --chalkboard: #231E1B;
+      --chalkboard-soft: #312A25;
+      --surface: #FFFFFF;
+      --warm: #F4EBDD;
+      --ink: #26201C;
+      --muted: #6C5F54;
+      --gold: #E8AD26;
+      --gold-deep: #B97B16;
+      --gold-soft: #FDF5E0;
+      --wood: #9E6431;
+      --basil: #4A7836;
+      --basil-soft: #EAF3E5;
+      --tomato: #C93B2B;
+      --border: #E6DAC8;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(35, 30, 27, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--chalkboard);
+      border-bottom: 3px solid var(--gold);
+      padding: 10px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-logo {
+      width: 54px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: contain;
+      object-position: center bottom;
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.38);
+      background: #FAF3E6;
+      flex-shrink: 0;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: #FBF7F0;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .back-link small {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .back-link:hover { color: var(--gold); }
+
+    .yt-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .yt-pill {
+      text-decoration: none;
+      background: var(--tomato);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: opacity .2s;
+      white-space: nowrap;
+    }
+
+    .yt-pill.alt {
+      background: #3B302A;
+      border: 1px solid rgba(232, 173, 38, 0.55);
+      color: #F3E9D8;
+    }
+
+    .yt-pill:hover { opacity: 0.9; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 24px 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--warm);
+      border: 1px solid var(--border);
+    }
+
+    .hero-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-deep);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(23px, 3vw, 31px);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-en {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--wood);
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--warm);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-label { font-size: 11.5px; color: var(--muted); }
+    .stat-val { font-size: 14px; font-weight: 800; color: var(--ink); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* 桌面端：左右两栏独立上下滚动 */
+    .split-pane {
+      max-height: calc(100vh - 92px);
+      overflow-y: auto;
+      position: sticky;
+      top: 74px;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #D2B88C transparent;
+    }
+
+    .split-pane::-webkit-scrollbar { width: 7px; }
+    .split-pane::-webkit-scrollbar-track { background: transparent; }
+    .split-pane::-webkit-scrollbar-thumb { background: #D6C2A3; border-radius: 999px; }
+    .split-pane::-webkit-scrollbar-thumb:hover { background: var(--gold-deep); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .h2-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-deep);
+    }
+
+    /* 模具选购推荐（紧凑折叠条，不占版面，手机端同样清爽） */
+    .mold-accordion {
+      background: #F1F8EE;
+      border: 1.5px solid #B7D8A8;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .mold-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #25411A;
+      user-select: none;
+    }
+
+    .mold-accordion summary::-webkit-details-marker { display: none; }
+
+    .mold-summary-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--basil);
+      background: #FFFFFF;
+      border: 1px solid #C5DFB9;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mold-accordion[open] .mold-summary-hint::after { content: " ▴"; }
+    .mold-accordion:not([open]) .mold-summary-hint::after { content: " ▾"; }
+
+    .mold-list {
+      display: grid;
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+
+    .mold-row {
+      background: #FFFFFF;
+      border: 1px solid #DCEAD5;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.2px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .mold-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      background: var(--warm);
+      color: var(--wood);
+    }
+
+    .mold-tag.best { background: var(--basil); color: #fff; }
+    .mold-tag.warn { background: #FDEEEC; color: var(--tomato); }
+
+    /* 重要提醒 / 避坑指南卡片 */
+    .alert-card {
+      background: #FFF8EE;
+      border: 2px solid #E8A848;
+      border-left: 6px solid var(--tomato);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .alert-card h2 {
+      font-size: 18.5px;
+      color: var(--tomato);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .watchout-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .watchout-list li {
+      background: #FFFFFF;
+      border: 1px solid #F1DEC2;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .watchout-list li strong { color: #9C2F22; }
+
+    .my-note-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #E5CFAF;
+    }
+
+    .my-note-wrap label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--wood);
+      margin-bottom: 6px;
+    }
+
+    .my-note-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-io-btn {
+      border: 1px solid #DEC6A4;
+      background: #FFFDF9;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all .16s;
+    }
+
+    .note-io-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--chalkboard);
+    }
+
+    .my-note-wrap textarea {
+      width: 100%;
+      min-height: 62px;
+      padding: 9px 12px;
+      border: 1.5px solid #E5CFAF;
+      border-radius: 10px;
+      background: #FFFDF9;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .my-note-wrap textarea:focus { border-color: var(--gold-deep); }
+
+    /* 配料换算区 */
+    .scaler-box {
+      background: var(--chalkboard);
+      color: #FBF7F0;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .scaler-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .scaler-row label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FBF7F0;
+    }
+
+    .scaler-row label small {
+      display: block;
+      font-size: 11px;
+      color: #CFC3B4;
+      font-weight: 500;
+    }
+
+    .flour-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flour-input-wrap input {
+      width: 92px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: right;
+      color: var(--chalkboard);
+      background: #FFFDF7;
+    }
+
+    .preset-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      min-width: 74px;
+      padding: 6px 6px;
+      border: 1px solid rgba(232, 173, 38, 0.45);
+      background: var(--chalkboard-soft);
+      color: #F3E9D8;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      background: var(--gold);
+      color: var(--chalkboard);
+      border-color: var(--gold);
+    }
+
+    .toggle-label {
+      font-size: 11px;
+      color: #CFC3B4;
+      margin: 8px 0 4px;
+      font-weight: 600;
+    }
+
+    .mode-toggle {
+      display: flex;
+      gap: 5px;
+      background: var(--chalkboard-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mode-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      color: #CFC3B4;
+      line-height: 1.3;
+    }
+
+    .mode-btn.active {
+      background: var(--basil);
+      color: #fff;
+    }
+
+    .ratio-note {
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .ing-group-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--basil);
+      background: var(--basil-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin: 12px 0 8px;
+    }
+
+    .ing-list { list-style: none; }
+
+    .ing-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    .ing-item:last-child { border-bottom: none; }
+
+    .ing-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .ing-item input[type="checkbox"] {
+      margin-top: 5px;
+      accent-color: var(--basil);
+    }
+
+    .ing-name-en {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .ing-item input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: #A4988D;
+    }
+
+    .ing-amt {
+      font-weight: 800;
+      color: var(--wood);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .ing-alt-unit {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .tl-item {
+      background: var(--warm);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tl-step { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .tl-time { font-size: 15px; font-weight: 800; color: var(--ink); margin: 2px 0; }
+    .tl-temp { font-size: 11.5px; color: var(--wood); font-weight: 700; }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #FFFDF9;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--chalkboard);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title { font-size: 16.5px; font-weight: 800; }
+    .step-title-en { font-size: 12.5px; font-weight: 600; color: var(--gold-deep); margin-left: 4px; }
+
+    .timer-btn {
+      border: 1px solid var(--basil);
+      background: var(--basil-soft);
+      color: var(--basil);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .timer-btn.running {
+      background: var(--basil);
+      color: #fff;
+    }
+
+    .step-body {
+      font-size: 14.8px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .tip-box {
+      background: var(--basil-soft);
+      border-left: 3.5px solid var(--basil);
+      padding: 10px 13px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+      color: #2B4520;
+    }
+
+    .ref-videos {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ref-video-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color .2s;
+    }
+
+    .ref-video-item:hover { border-color: var(--tomato); }
+    .ref-video-item small { display: block; color: var(--muted); font-size: 12px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--warm);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .note-banner {
+      background: var(--gold-soft);
+      border: 1px solid #ECD599;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #6B4D10;
+      margin-top: 14px;
+    }
+
+    footer {
+      background: var(--chalkboard);
+      color: #CFC3B4;
+      border-top: 3px solid var(--gold);
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .footer-inner { max-width: 920px; margin: 0 auto; }
+    .footer-notice { color: #F3E9D8; margin-bottom: 5px; }
+    .footer-notice strong { color: var(--gold); }
+    .footer-sub { color: #9E9182; font-size: 12px; }
+
+    @media (max-width: 880px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+      .split-pane {
+        max-height: none;
+        overflow-y: visible;
+        position: static;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 14px; }
+      .yt-links-bar { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+      .container { padding: 16px 12px 88px; }
+      .hero, .card, .alert-card { padding: 15px; border-radius: 14px; margin-bottom: 16px; }
+      .stats { gap: 8px; }
+      .stat { padding: 8px 10px; }
+      .stat-val { font-size: 13px; }
+      table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .mold-accordion summary { padding: 10px 12px; font-size: 13px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <img class="mini-logo" src="../../assets/chef-logo.webp" alt="Felix Yu Cat Chef Logo" />
+          <span class="back-link">
+            ← 返回食谱主页 Back to Home
+            <small>Felix Yu · Little Kitchen Team</small>
+          </span>
+        </a>
+      </div>
+      <div class="yt-links-bar">
+        <a class="yt-pill" href="https://www.youtube.com/watch?v=Ue9rdRmEq0U" target="_blank" rel="noopener noreferrer">▶ 低糖不沉底版</a>
+        <a class="yt-pill alt" href="https://www.youtube.com/watch?v=scV1uWb4SSg" target="_blank" rel="noopener noreferrer">▶ 中英字幕朗姆版</a>
+        <a class="yt-pill alt" href="https://www.youtube.com/watch?v=62w4iA3ALho" target="_blank" rel="noopener noreferrer">▶ 经典酒香版</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-img" src="cover.webp" alt="酒香杂果牛油蛋糕成品图 Mixed Fruit Butter Cake" />
+      <div>
+        <div class="hero-kicker">Festive Butter Cake · 圣诞经典牛油果干蛋糕</div>
+        <h1>酒香杂果牛油蛋糕</h1>
+        <div class="hero-en">Soft &amp; Moist Mixed Fruit Butter Cake (Less Sugar &amp; Rum Flavour Ready)</div>
+        <p class="hero-desc">
+          融合三部高口碑圣诞果干蛋糕精髓：采用<strong>全蛋糖油拌合法（Creaming Method）</strong>搭配<strong>少甜配方（Less Sugar）</strong>与<strong>果干裹粉技巧（Flour Dredging）</strong>，烤出奶香浓郁、湿润松软、切面杂果均匀不沉底、不卡油不腻口的节日招牌蛋糕；支持一键切换<strong>无酒精朗姆香精（Rum Liquid Flavour）</strong>！
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">烘烤温度 Oven Temp</div>
+            <div class="stat-val">160°C (320°F) · 低温慢烤</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">烘烤时长 Bake Time</div>
+            <div class="stat-val">50–60 分钟 min</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">推荐模具 Cake Tin</div>
+            <div class="stat-val">7–8 寸圆模 / 20×10cm 磅模×2</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">风味选项 Options</div>
+            <div class="stat-val">低糖 Less Sugar · 可无酒精</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- 左侧：独立滚动区（自动配料换算 + 双模式切换） -->
+      <aside class="split-pane">
+        <div class="card" style="margin-bottom: 0;">
+          <h2>⚖️ 自动配料换算 <span class="h2-en">Ingredient Scaler</span></h2>
+
+          <div class="scaler-box">
+            <div class="scaler-row">
+              <label for="flourInput">
+                输入面粉用量
+                <small>Target Flour Weight (Base 250g)</small>
+              </label>
+              <div class="flour-input-wrap">
+                <input id="flourInput" type="number" min="100" max="1500" step="25" value="250" />
+                <span>g</span>
+              </div>
+            </div>
+
+            <div class="preset-btns" id="presetBtns">
+              <button class="preset-btn" data-flour="150">6寸小模 150g</button>
+              <button class="preset-btn active" data-flour="250">7–8寸标准 250g</button>
+              <button class="preset-btn" data-flour="375">1.5倍 375g</button>
+              <button class="preset-btn" data-flour="500">双倍送礼 500g</button>
+            </div>
+
+            <div class="toggle-label">甜度选择 Sweetness Mode：</div>
+            <div class="mode-toggle" id="sugarToggle">
+              <button class="mode-btn active" data-sugar="less">🍃 低糖少甜版<br/>Less Sugar (推荐)</button>
+              <button class="mode-btn" data-sugar="classic">🍯 经典浓郁版<br/>Classic Sweet</button>
+            </div>
+
+            <div class="toggle-label">酒香选择 Rum / Alcohol-Free Mode：</div>
+            <div class="mode-toggle" id="rumToggle">
+              <button class="mode-btn active" data-rum="flavour">🍊 朗姆香精无酒精<br/>Rum Liquid Flavour</button>
+              <button class="mode-btn" data-rum="rum">🥃 黑朗姆酒原版<br/>Dark Rum</button>
+            </div>
+
+            <div class="ratio-note" id="scaleSummary">当前比例 Scale：1.00×（250g 低筋面粉）</div>
+          </div>
+
+          <div class="ing-group-title">一、酒香浸泡果干 · Soaked Mixed Fruits</div>
+          <ul class="ing-list" id="fruitList"></ul>
+
+          <div class="ing-group-title">二、奶香牛油面糊 · Butter Cake Batter</div>
+          <ul class="ing-list" id="batterList"></ul>
+
+          <div class="note-banner">
+            <strong>朗姆香精提醒 Rum Flavour Tip：</strong>使用 <strong>Rum Liquid Flavour（朗姆酒香精/无酒精）</strong> 时，只需配合 <strong>橙汁（Orange Juice）或热红茶</strong> 一起浸泡果干，既有浓郁朗姆酒香，又完全不含酒精，老人小孩都能安心吃！
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧：独立滚动区（紧凑模具折叠条 + 重要提醒 + 时间轴 + 详细步骤 + 替代食材 + 参考视频） -->
+      <div class="split-pane">
+        <details class="mold-accordion">
+          <summary>
+            <span>🍞 推荐模具：<strong>20×10×7 cm 不粘磅蛋糕模（×2）</strong>或 7–8 寸活底圆模</span>
+            <span class="mold-summary-hint">平替与避坑</span>
+          </summary>
+          <div class="mold-list">
+            <div class="mold-row"><span class="mold-tag best">⭐ 最推荐</span><strong>20×10×7 cm 不粘磅蛋糕长模（×2）(Non-Stick Loaf Pan)：</strong>受热均匀，250g 粉正好 2 条，切片工整大气。</div>
+            <div class="mold-row"><span class="mold-tag">🎁 送礼平替</span><strong>耐烤加厚纸质磅蛋糕模 (Paper Loaf Pans)：</strong>免刷油、免脱模、免洗烤盘，凉透直接系丝带送亲友！</div>
+            <div class="mold-row"><span class="mold-tag warn">⚠️ 避坑</span><strong>金属模务必垫高出 2cm 烘焙纸耳：</strong>果干糖分高易焦粘壁，留纸耳一拎完整出模不碎边。</div>
+          </div>
+        </details>
+
+        <section class="alert-card">
+          <h2>⚠️ 重要提醒与避坑关键 <span class="h2-en">Critical Watch-Outs</span></h2>
+          <ul class="watchout-list">
+            <li><strong>1. 杂果不沉底 2 大铁律（No Sinking Fruits）：</strong>泡软的果干<strong>必须彻底沥干并用厨房纸吸干表面水分</strong>，入糊前先拌入 <strong>1–2 汤匙面粉（Dredging in Flour）</strong> 均匀裹粉，颗粒就会稳稳悬浮在面糊里不沉底！</li>
+            <li><strong>2. 防油水分离（Prevent Curdling）：</strong>黄油（Butter）与鸡蛋（Eggs）<strong>必须提前回温至室温（22–25°C）</strong>；鸡蛋一定要<strong>分 4–5 次少量加入</strong>，每次彻底打匀再加下一次。若不小心轻微水油分离，撒入 1 勺配方里的低筋面粉即可救回。</li>
+            <li><strong>3. 不卡油、不腻口秘诀：</strong>选用<strong>低糖版</strong>红糖+细砂糖组合（风味有焦糖香却不甜腻），且打发黄油至<strong>发白蓬松呈羽毛状</strong>，切忌偷懒只拌融化黄油；烤完回油 1 天口感更绵润不卡喉。</li>
+            <li><strong>4. 低温慢烤防表面焦黑：</strong>果干含糖量高极易上色，必须用 <strong>160°C (320°F)</strong> 低温慢烤；烘烤 <strong>25–30 分钟</strong> 表面上色满意后，记得盖一层<strong>锡纸（Aluminum Foil）</strong>继续烤至竹签插出无湿面糊。</li>
+            <li><strong>5. 朗姆香精切忌过量：</strong>Rum Liquid Flavour 浓缩度高，按配方用量 <strong>1–1.5 茶匙</strong> 即可，放太多反而会带苦味。</li>
+          </ul>
+          <div class="my-note-wrap">
+            <label for="personalRecipeNote">
+              <span>📝 我的厨房小记（自动保存在本机）· Personal Notes</span>
+              <span class="my-note-actions">
+                <span id="noteSaveHint" style="color: var(--basil); font-weight: 600;"></span>
+                <button type="button" class="note-io-btn" id="exportNoteBtn">💾 导出 .txt</button>
+                <button type="button" class="note-io-btn" id="importNoteBtn">📂 导入 .txt</button>
+                <input type="file" id="importNoteFile" accept=".txt,text/plain" style="display:none;" />
+              </span>
+            </label>
+            <textarea id="personalRecipeNote" placeholder="记录你家烤箱温度、模具大小、用哪种朗姆香精品牌或浸泡时间心得..."></textarea>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>⏱ 时间与温度总览 <span class="h2-en">Time &amp; Temperature</span></h2>
+          <div class="timeline-bar">
+            <div class="tl-item">
+              <div class="tl-step">1. 浸泡果干 Soaking</div>
+              <div class="tl-time">30 分钟 / 隔夜</div>
+              <div class="tl-temp">温热橙汁可速泡</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">2. 食材回温 Room Temp</div>
+              <div class="tl-time">30 分钟 min</div>
+              <div class="tl-temp">黄油手指轻按出坑</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">3. 糖油打发 Creaming</div>
+              <div class="tl-time">6–8 分钟 min</div>
+              <div class="tl-temp">中速至蓬松发白</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">4. 中途盖锡纸 Foil Tent</div>
+              <div class="tl-time">第 30 分钟</div>
+              <div class="tl-temp">防表面烤焦</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">5. 低温慢烤 Baking</div>
+              <div class="tl-time">50–60 分钟 min</div>
+              <div class="tl-temp">160°C (320°F)</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">6. 回油熟成 Maturing</div>
+              <div class="tl-time">密封隔夜最佳</div>
+              <div class="tl-temp">次日切片更湿润</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>👨‍🍳 详细步骤与原理解说 <span class="h2-en">Step-by-Step &amp; Science</span></h2>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">1</span>
+                <span class="step-title">浸泡杂果干（无酒精 / 朗姆酒双方案） <span class="step-title-en">Soaking Mixed Dried Fruits</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="30">⏱ 30 分钟速泡计时</button>
+            </div>
+            <p class="step-body">
+              大颗粒果干（如蔓越莓干、糖渍橙皮、樱桃干）先切小丁。放入碗中，加入<strong>橙汁 + 朗姆酒香精（Rum Liquid Flavour）</strong>（或黑朗姆酒 Dark Rum），拌匀密封浸泡<strong>至少 30 分钟（隔夜更香）</strong>。若赶时间，用温热橙汁浸泡 20–30 分钟即可快速吸饱水分变饱满。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>干瘪的果干直接入炉会倒吸蛋糕水分，导致成品又干又硬；提前泡饱液体（Maceration），烘烤时反而能把果香和湿气锁在蛋糕内部！
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">2</span>
+                <span class="step-title">果干沥干并裹粉（不沉底核心） <span class="step-title-en">Draining &amp; Flour Dredging</span></span>
+              </div>
+            </div>
+            <p class="step-body">
+              将泡好的果干倒在滤网上<strong>彻底沥干</strong>（剩下来的香甜果汁/酒液千万别倒掉，留着刷面或拌入面糊！），用厨房纸轻轻吸干表面多余水珠。从配方低筋面粉中舀出 <strong>1–2 汤匙（约 15g）</strong> 倒入果干碗中抓匀，让每颗果干表面都裹上一层干粉。同时烤箱预热 <strong>160°C (320°F)</strong>，模具垫好烘焙纸（Parchment Paper）。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>果干表面的薄粉能显著增加摩擦力并吸收残余湿气，与面糊“抓牢”，这是蛋糕切开后<strong>杂果满布不沉底</strong>的最关键一步！
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">3</span>
+                <span class="step-title">打发室温黄油与糖 <span class="step-title-en">Creaming Butter &amp; Sugar</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="5">⏱ 5 分钟打发计时</button>
+            </div>
+            <p class="step-body">
+              室温软化的<strong>无盐黄油（Unsalted Butter）</strong>加入<strong>细砂糖 + 红糖（Brown Sugar）</strong>与少许盐，电动打蛋器中速打发 <strong>4–5 分钟</strong>，中途刮一下盆壁，直至黄油体积膨大、颜色变浅发白、质地如羽毛般轻盈。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>糖油打发（Creaming Method）会把无数微小气泡打进黄油里，这是牛油蛋糕松软不厚重、不卡油的物理基础。红糖能赋予圣诞蛋糕迷人的太妃焦糖香气。
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">4</span>
+                <span class="step-title">少量多次加入室温蛋液 <span class="step-title-en">Emulsifying Eggs Gradually</span></span>
+              </div>
+            </div>
+            <p class="step-body">
+              将室温<strong>全蛋液（Room-Temp Eggs）</strong>打散，<strong>分 4–5 次</strong>倒入黄油糊中；每次都要中速彻底打匀、完全乳化看不见蛋液后，再加下一次。最后一次可加入香草精（Vanilla Extract）与少许橙皮屑（Orange Zest）提香。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>黄油是油、鸡蛋含大量水分，一次性倒完必然油水分离（Curdling），烤出来会粗糙出油；少量多次加才能形成细腻顺滑的乳化面糊。
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">5</span>
+                <span class="step-title">交替拌入粉类、牛奶与裹粉果干 <span class="step-title-en">Folding Dry Ingredients &amp; Fruits</span></span>
+              </div>
+            </div>
+            <p class="step-body">
+              将剩余的<strong>低筋面粉（Cake Flour）</strong>、<strong>泡打粉（Baking Powder）</strong>、<strong>肉桂粉（可选）</strong>混合过筛。分 2–3 次过筛加入黄油糊，与<strong>牛奶（Milk）</strong>交替用刮刀轻柔<strong>切拌/翻拌（Folding）</strong>至刚好无干粉（切勿过度搅拌起筋）。最后倒入<strong>裹好粉的杂果干与坚果碎</strong>，轻翻 8–10 下分布均匀即可。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>牛油面糊比戚风更稠厚，能牢牢托住果干重量；交替加牛奶能保持细腻湿润且不会消泡。
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">6</span>
+                <span class="step-title">入模轻震、低温慢烤与回油 <span class="step-title-en">Baking &amp; Aging</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="30">⏱ 30 分钟盖锡纸计时</button>
+              <button class="timer-btn" data-minutes="55">⏱ 55 分钟全程烘烤</button>
+            </div>
+            <p class="step-body">
+              将面糊倒入模具（约 7–8 分满），抹平表面并轻震两下排出大气泡，表面可额外摆几颗杏仁片/樱桃干装饰。送入 <strong>160°C (320°F)</strong> 中下层烘烤 <strong>50–60 分钟</strong>。<strong>约 25–30 分钟</strong>表面呈金黄色时迅速盖上一张锡纸防焦。出炉前用竹签插入中心，拔出干净无湿面糊即可！趁温热可在表面薄刷一层剩余的<strong>朗姆香精橙汁糖液</strong>，放凉后用保鲜膜包好，<strong>室温密封回油 1 晚</strong>再切，奶香酒香与湿润度达到巅峰！
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>刚出炉的牛油蛋糕表皮微脆、内部香气尚未融合；密封回油（Maturing）一晚后，水分与果香重新分布均匀，切片平整不掉渣，口感润泽绝不卡油！
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>🔄 替代食材对照表 <span class="h2-en">Ingredient Substitutions</span></h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%;">原配方食材 Original</th>
+                <th style="width: 34%;">替代方案 Substitute</th>
+                <th>风味与操作说明 Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>黑朗姆酒 Dark Rum</strong><br/><small>约 45–60ml</small></td>
+                <td><strong>朗姆酒香精 (Rum Liquid Flavour) 1–1.5 tsp</strong> + <strong>鲜榨橙汁 / 苹果汁 / 温红茶 60ml</strong></td>
+                <td><strong>完全无酒精</strong>，保留 90% 以上酒香氛围，家里有小孩或清真/戒酒需求首选！</td>
+              </tr>
+              <tr>
+                <td><strong>综合果干 Mixed Fruits</strong><br/><small>葡萄干、蔓越莓、橙皮丁</small></td>
+                <td>任意搭配：黑/金葡萄干、蔓越莓干、无花果干、蓝莓干、糖渍樱桃、切碎核桃/杏仁</td>
+                <td>总量保持在配方克数附近即可；核桃/杏仁先 150°C 烤 6 分钟更香脆。</td>
+              </tr>
+              <tr>
+                <td><strong>红糖 Brown Sugar</strong><br/><small>增香上色用</small></td>
+                <td>黑糖 (Dark Muscovado)、黄糖 (Demerara) 或全部换成细砂糖</td>
+                <td>红糖/黑糖能让蛋糕呈焦糖琥珀色并带浓郁风味；全白糖则奶香更纯粹偏淡黄。</td>
+              </tr>
+              <tr>
+                <td><strong>低筋面粉 Cake Flour</strong><br/><small>250g</small></td>
+                <td>中筋面粉 210g + 玉米淀粉 40g（Cornstarch）过筛混匀</td>
+                <td>降低面粉筋度，口感依然细腻松软不发硬。</td>
+              </tr>
+              <tr>
+                <td><strong>无盐黄油 Unsalted Butter</strong><br/><small>225g</small></td>
+                <td>有盐黄油（Salted Butter，需省略配方里的额外盐）；不建议全换植物油</td>
+                <td>发酵黄油（Cultured Butter）奶香最惊艳；若用植物油会失去传统牛油蛋糕的醇厚奶香。</td>
+              </tr>
+              <tr>
+                <td><strong>肉桂粉 / 圣诞香料</strong><br/><small>Mixed Spice / Cinnamon</small></td>
+                <td>可完全省略，或只放新鲜橙皮屑（Orange Zest）+ 香草精</td>
+                <td>不习惯香料味的朋友去掉肉桂粉，单靠奶香 + 橙皮 + 朗姆香精就已经超级迷人！</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>🎬 参考 YouTube 教学视频 <span class="h2-en">Reference Videos</span></h2>
+          <div class="ref-videos">
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=Ue9rdRmEq0U" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>1. 少甜不沉底杂果牛油蛋糕（低糖参考）</strong>
+                <small>奶香十足、杂果不沉底、不卡油、少甜吃不腻 · Less Sugar Recipe</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=scV1uWb4SSg" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>2. [Eng Sub 中文字幕] Mixed Fruit Cake with Rum 朗姆酒果干蛋糕</strong>
+                <small>Soft &amp; Moist Christmas Butter Fruitcake 圣诞水果牛油蛋糕</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=62w4iA3ALho" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>3. Mixed Fruit Cake with Rum (Christmas Fruit Cake 2020)</strong>
+                <small>经典酒香杂果蛋糕做法参考</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-notice">
+        <strong>🔓 开放共享提醒 / No Copyright Notice：</strong>
+        本食谱页面与自动换算工具为个人整理分享，<strong>无版权限制</strong>，欢迎自由复制、转发、修改、打印及分享给亲友。
+      </p>
+      <p class="footer-sub">
+        参考教学视频版权归原 YouTube 创作者所有，欢迎点击上方视频链接支持原作者 · Felix Yu Little Kitchen Team（Cook · Learn · Share）🐾
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const BASE_FLOUR = 250;
+    const flourInput = document.getElementById("flourInput");
+    const presetBtns = document.querySelectorAll(".preset-btn");
+    const sugarBtns = document.querySelectorAll("#sugarToggle .mode-btn");
+    const rumBtns = document.querySelectorAll("#rumToggle .mode-btn");
+    const fruitList = document.getElementById("fruitList");
+    const batterList = document.getElementById("batterList");
+    const scaleSummary = document.getElementById("scaleSummary");
+
+    let sugarMode = "less";     // less | classic
+    let rumMode = "flavour";    // flavour (alcohol-free) | rum (real dark rum)
+
+    function fmt(n) {
+      if (Math.abs(n - Math.round(n)) < 0.05) return String(Math.round(n));
+      return n.toFixed(1).replace(/\.0$/, "");
+    }
+
+    function renderIngredients() {
+      const flour = Math.max(50, Number(flourInput.value) || BASE_FLOUR);
+      const r = flour / BASE_FLOUR;
+
+      const sugarLabel = sugarMode === "less" ? "低糖 Less Sugar" : "经典 Classic";
+      const rumLabel = rumMode === "flavour" ? "无酒精朗姆香精" : "黑朗姆酒";
+      scaleSummary.textContent = `当前比例 Scale：${r.toFixed(2)}×（${flour}g 低筋面粉 · ${sugarLabel} · ${rumLabel}）`;
+
+      presetBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.flour) === flour));
+
+      // 一、浸泡果干清单
+      const fruitItems = [
+        { name: "综合杂果干（葡萄干/蔓越莓/橙皮丁）", en: "Mixed Dried Fruits", val: `${fmt(220 * r)} g`, alt: `约 ${fmt(1.5 * r)} cups` },
+        ...(rumMode === "flavour"
+          ? [
+              { name: "朗姆酒香精（无酒精替代）", en: "Rum Liquid Flavour / Essence", val: `${fmt(1.5 * r)} tsp`, alt: `约 ${fmt(7.5 * r)} ml` },
+              { name: "鲜榨橙汁（或温红茶/苹果汁）", en: "Orange Juice (for Soaking)", val: `${fmt(60 * r)} ml`, alt: `约 ${fmt(4 * r)} tbsp` }
+            ]
+          : [
+              { name: "黑朗姆酒（浸泡用）", en: "Dark Rum (for Soaking)", val: `${fmt(60 * r)} ml`, alt: `约 ${fmt(4 * r)} tbsp` }
+            ]),
+        { name: "烤香核桃 / 杏仁碎（可选）", en: "Toasted Walnuts / Almonds (Optional)", val: `${fmt(45 * r)} g`, alt: "增加香脆口感" }
+      ];
+
+      // 二、牛油蛋糕面糊清单（低糖 vs 经典糖量联动）
+      const whiteSugarBase = sugarMode === "less" ? 75 : 105;
+      const brownSugarBase = sugarMode === "less" ? 45 : 65;
+
+      const batterItems = [
+        { name: "无盐黄油（室温软化）", en: "Unsalted Butter (Room Temp)", val: `${fmt(225 * r)} g`, alt: `约 ${fmt(1 * r)} cup` },
+        { name: "细砂糖", en: "Caster / Granulated Sugar", val: `${fmt(whiteSugarBase * r)} g`, alt: sugarMode === "less" ? "少甜配方" : "经典甜度" },
+        { name: "红糖 / 黄糖", en: "Soft Brown Sugar", val: `${fmt(brownSugarBase * r)} g`, alt: "增加焦糖香气" },
+        { name: "全蛋（室温回温）", en: "Large Eggs (Room Temp)", val: `${fmt(4 * r)} 颗`, alt: `蛋液约 ${fmt(200 * r)} g` },
+        { name: "低筋面粉（含 15g 裹果干用）", en: "Cake Flour (incl. dredging)", val: `${fmt(250 * r)} g`, alt: `约 ${fmt(2 * r)} cups` },
+        { name: "无铝泡打粉", en: "Baking Powder", val: `${fmt(5 * r)} g`, alt: `约 ${fmt(1.25 * r)} tsp` },
+        { name: "全脂牛奶（室温）", en: "Full Cream Milk (Room Temp)", val: `${fmt(45 * r)} ml`, alt: `约 ${fmt(3 * r)} tbsp` },
+        { name: "细盐", en: "Fine Salt", val: `${fmt(1.5 * r)} g`, alt: `约 ${fmt(0.25 * r)} tsp` },
+        { name: "香草精 & 新鲜橙皮屑", en: "Vanilla Extract & Orange Zest", val: `${fmt(1 * r)} tsp`, alt: "去蛋腥增奶香" },
+        { name: "肉桂粉 / 圣诞综合香料（可选）", en: "Cinnamon / Mixed Spice (Optional)", val: `${fmt(0.5 * r)} tsp`, alt: "不喜可省" }
+      ];
+
+      const renderList = (arr) => arr.map(it => `
+        <li class="ing-item">
+          <label><input type="checkbox" /><span><strong>${it.name}</strong><span class="ing-name-en">${it.en}</span></span></label>
+          <span class="ing-amt">${it.val}<span class="ing-alt-unit">${it.alt || ""}</span></span>
+        </li>
+      `).join("");
+
+      fruitList.innerHTML = renderList(fruitItems);
+      batterList.innerHTML = renderList(batterItems);
+    }
+
+    flourInput.addEventListener("input", renderIngredients);
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        flourInput.value = btn.dataset.flour;
+        renderIngredients();
+      });
+    });
+
+    sugarBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        sugarMode = btn.dataset.sugar;
+        sugarBtns.forEach(b => b.classList.toggle("active", b === btn));
+        renderIngredients();
+      });
+    });
+
+    rumBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        rumMode = btn.dataset.rum;
+        rumBtns.forEach(b => b.classList.toggle("active", b === btn));
+        renderIngredients();
+      });
+    });
+
+    // 步骤倒计时器
+    document.querySelectorAll(".timer-btn").forEach(btn => {
+      let intervalId = null;
+      let remaining = 0;
+      const defaultMins = Number(btn.dataset.minutes);
+      const origText = btn.textContent;
+
+      btn.addEventListener("click", () => {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+          btn.classList.remove("running");
+          btn.textContent = origText;
+          return;
+        }
+        remaining = defaultMins * 60;
+        btn.classList.add("running");
+        const tick = () => {
+          const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+          const s = String(remaining % 60).padStart(2, "0");
+          btn.textContent = `⏳ ${m}:${s}（点此停止）`;
+          if (remaining <= 0) {
+            clearInterval(intervalId);
+            intervalId = null;
+            btn.classList.remove("running");
+            btn.textContent = `🔔 ${defaultMins} 分钟到！`;
+            if (window.playKitchenBell) window.playKitchenBell();
+            return;
+          }
+          remaining--;
+        };
+        tick();
+        intervalId = setInterval(tick, 1000);
+      });
+    });
+
+    // 个人厨房小记（自动保存 + 导出/导入 .txt）
+    (function () {
+      const KEY = "felix_kitchen_note_fruitcake";
+      const EXPORT_NAME = "酒香杂果牛油蛋糕-厨房小记.txt";
+      const noteEl = document.getElementById("personalRecipeNote");
+      const hintEl = document.getElementById("noteSaveHint");
+      const exportBtn = document.getElementById("exportNoteBtn");
+      const importBtn = document.getElementById("importNoteBtn");
+      const fileInput = document.getElementById("importNoteFile");
+      if (!noteEl) return;
+
+      let saveTimer = null;
+      function showHint(msg) {
+        hintEl.textContent = msg;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { hintEl.textContent = ""; }, 2200);
+      }
+
+      try { noteEl.value = localStorage.getItem(KEY) || ""; } catch (_) {}
+
+      noteEl.addEventListener("input", () => {
+        try { localStorage.setItem(KEY, noteEl.value); } catch (_) {}
+        showHint("已自动保存 ✓");
+      });
+
+      exportBtn.addEventListener("click", () => {
+        if (!noteEl.value.trim()) { showHint("还没有内容可导出"); return; }
+        const blob = new Blob([noteEl.value], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = EXPORT_NAME;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showHint("已导出 .txt ✓");
+      });
+
+      importBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          noteEl.value = String(reader.result || "");
+          try { localStorage.setItem(KEY, noteEl.value); } catch (_) {}
+          showHint("已导入并保存 ✓");
+          fileInput.value = "";
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+    })();
+
+    renderIngredients();
+  </script>
+  <script src="../../kitchen-fx.js"></script>
+  <script src="../../kitchen-tools.js"></script>
+</body>
+</html>

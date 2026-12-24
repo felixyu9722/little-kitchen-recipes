@@ -1,0 +1,72 @@
+// Felix Yu · Little Kitchen Team 食谱目录数据
+// 以后新增食谱，只需在 recipes/<slug>/ 放好 index.html 与 cover.webp，再在这里追加一条即可
+window.RECIPES_DATA = [
+  {
+    id: "focaccia",
+    title: "蒜香迷迭香佛卡夏面包",
+    titleEn: "Roasted Garlic & Rosemary Focaccia Bread",
+    originCode: "IT",
+    originName: "意大利 Italy",
+    subtitle: "外脆内软、免揉高水合（No-Knead High Hydration）、满屋蒜香的意式经典扁面包",
+    category: "烘焙面包 Bakery",
+    difficulty: "新手友好 Beginner",
+    totalTime: "约 2 小时 (~2 hrs)",
+    servings: "1 大盘 · 500g 面粉",
+    image: "recipes/focaccia/cover.webp",
+    pageUrl: "recipes/focaccia/index.html",
+    youtubeUrl: "https://www.youtube.com/watch?v=BfF48Lmtg14",
+    youtubeTitle: "如何烤出你吃过最好吃的佛卡夏面包！",
+    tags: ["免揉 No-Knead", "80% 高水合 Hydration", "油封烤蒜 Garlic Confit", "素食友好 Vegetarian"]
+  },
+  {
+    id: "fruitcake",
+    title: "酒香杂果牛油蛋糕（可选低糖 / 无酒精）",
+    titleEn: "Soft & Moist Mixed Fruit Butter Cake (Rum / Alcohol-Free)",
+    originCode: "GB",
+    originName: "英国 UK",
+    subtitle: "奶香浓郁、杂果均匀不沉底、不卡油不腻口；支持低糖版（Less Sugar）与朗姆香精无酒精替代",
+    category: "蛋糕甜点 Cakes",
+    difficulty: "进阶友好 Intermediate",
+    totalTime: "约 1.5 小时（不含泡果干）",
+    servings: "1 个 7–8 寸模 · 250g 面粉",
+    image: "recipes/fruitcake/cover.webp",
+    pageUrl: "recipes/fruitcake/index.html",
+    youtubeUrl: "https://www.youtube.com/watch?v=Ue9rdRmEq0U",
+    youtubeTitle: "杂果牛油蛋糕（少甜不沉底）+ 2 部朗姆酒果干参考视频",
+    tags: ["低糖可选 Less Sugar", "无酒精替代 Rum Flavour", "不沉底", "圣诞经典 Christmas"]
+  },
+  {
+    id: "panettone",
+    title: "意大利圣诞潘娜托尼面包（简易 / 进阶比加种）",
+    titleEn: "Italian Christmas Panettone Bread (Easy & Biga Methods)",
+    originCode: "IT",
+    originName: "意大利 Italy",
+    subtitle: "被称为“面包界爱马仕”的圣诞高顶甜面包！蛋黄橙香浓郁、云朵手撕拉丝，一键切换简易家庭版与传统 Biga 进阶版",
+    category: "烘焙面包 Bakery",
+    difficulty: "进阶挑战 Intermediate+",
+    totalTime: "简易 3.5 小时 / Biga 隔夜",
+    servings: "2 个中号纸模 · 300g 面粉",
+    image: "recipes/panettone/cover.webp",
+    pageUrl: "recipes/panettone/index.html",
+    youtubeUrl: "https://www.youtube.com/watch?v=UgUrbnVUGek",
+    youtubeTitle: "潘娜托尼（4 部参考教学：简易鲜橙版 & 传统 Biga 进阶版）",
+    tags: ["手撕拉丝 Cotton Crumb", "比加种 Biga", "鲜橙果干", "圣诞经典 Christmas"]
+  },
+  {
+    id: "madeleine",
+    title: "法式经典玛德莲贝壳蛋糕（香橙 / 蜂蜜柠檬）",
+    titleEn: "French Classic Madeleines (Orange / Honey Lemon)",
+    originCode: "FR",
+    originName: "法国 France",
+    subtitle: "外酥内润、鼓出标志性高耸“小肚脐”的法式常温小蛋糕！附平价好用模具选购指南，一键切换焦化黄油与双柑橘风味",
+    category: "蛋糕甜点 Cakes",
+    difficulty: "新手友好 Beginner",
+    totalTime: "操作 15 分钟 + 冷藏 1h + 烤 11 分钟",
+    servings: "12 颗标准贝壳 · 100g 面粉",
+    image: "recipes/madeleine/cover.webp",
+    pageUrl: "recipes/madeleine/index.html",
+    youtubeUrl: "https://www.youtube.com/watch?v=32E7XMNyPMA",
+    youtubeTitle: "法式玛德莲（3 部精选：柑橘香橙 / 常温经典 / 平价模具蜂蜜柠檬）",
+    tags: ["常温小蛋糕", "高耸小肚脐 Hump", "焦化黄油", "免打发新手友好"]
+  }
+];

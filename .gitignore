@@ -1,0 +1,8 @@
+# Archived original high-res PNGs & old Chinese folders
+_archive/
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

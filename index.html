@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felix Yu · Little Kitchen Team | 私人食谱本</title>
+  <meta name="description" content="Felix Yu Little Kitchen Team 中英双语家庭烘焙与料理食谱本：自动配料换算、烤盘容积计算、步骤倒计时与原版 YouTube 教学直达。" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Felix Yu · Little Kitchen Team | 私人食谱本" />
+  <meta property="og:description" content="中英双语互动食谱本 · 自动配料换算、步骤计时器与小厨工具箱 · Cook · Learn · Share" />
+  <meta property="og:image" content="assets/og-cover.jpg" />
+  <style>
+    :root {
+      --bg: #FAF5EC;
+      --chalkboard: #231E1B;
+      --chalkboard-soft: #312A25;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EBDD;
+      --ink: #26201C;
+      --muted: #6C5F54;
+      --gold: #E8AD26;
+      --gold-deep: #B97B16;
+      --wood: #9E6431;
+      --basil: #4A7836;
+      --basil-soft: #EAF3E5;
+      --tomato: #C93B2B;
+      --tomato-soft: #FDEEEC;
+      --border: #E6DAC8;
+      --shadow: 0 12px 32px rgba(35, 30, 27, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶部小厨黑板风导航栏 */
+    .navbar {
+      background: var(--chalkboard);
+      color: #FBF7F0;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .navbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #FBF7F0;
+    }
+
+    .brand-text-main {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-text-sub {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-search {
+      flex: 0 1 320px;
+      width: 100%;
+      position: relative;
+    }
+
+    .nav-search input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1.5px solid rgba(232, 173, 38, 0.45);
+      border-radius: 999px;
+      background: var(--chalkboard-soft);
+      color: #FBF7F0;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    .nav-search input::placeholder {
+      color: #B9AA98;
+    }
+
+    .nav-search input:focus {
+      border-color: var(--gold);
+      background: #3A322C;
+      box-shadow: 0 0 0 3px rgba(232, 173, 38, 0.22);
+    }
+
+    .nav-search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* Banner 3D 视差横幅区（无字厨房背景 + 透明立体字 + 左下角加大 Logo） */
+    .banner-section {
+      background: var(--chalkboard);
+      padding: 18px 24px 28px;
+      border-bottom: 1px solid #3B322C;
+    }
+
+    .banner-stage {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      perspective: 1100px;
+    }
+
+    .banner-3d {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2.65 / 1;
+      min-height: 220px;
+      max-height: 390px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(232, 173, 38, 0.5);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+      background: #1A1512;
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .banner-bg {
+      position: absolute;
+      inset: -4%;
+      background: url("assets/banner-bg.webp") center/cover no-repeat;
+      transform: translate3d(var(--bg-x, 0px), var(--bg-y, 0px), -20px) scale(1.06);
+      transition: transform 0.22s ease-out;
+      will-change: transform;
+    }
+
+    .banner-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 40%), rgba(255, 224, 150, 0.14) 0%, rgba(20, 14, 10, 0.18) 55%, rgba(16, 11, 8, 0.45) 100%);
+      pointer-events: none;
+    }
+
+    .banner-logo-3d {
+      position: absolute;
+      width: 68%;
+      max-width: 740px;
+      top: 50%;
+      left: 50%;
+      transform: translate3d(calc(-50% + var(--fg-x, 0px)), calc(-50% + var(--fg-y, 0px)), 55px);
+      filter:
+        drop-shadow(var(--sh-x, 0px) var(--sh-y, 12px) 16px rgba(0, 0, 0, 0.68))
+        drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+      transition: transform 0.18s ease-out, filter 0.18s ease-out;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform, filter;
+      animation: bannerFloat3D 4.8s ease-in-out infinite;
+    }
+
+    .banner-3d.is-tilting .banner-logo-3d {
+      animation: none;
+    }
+
+    @keyframes bannerFloat3D {
+      0%, 100% {
+        transform: translate3d(-50%, -50%, 55px) scale(1);
+      }
+      50% {
+        transform: translate3d(-50%, calc(-50% - 6px), 65px) scale(1.015);
+      }
+    }
+
+    .banner-logo-badge {
+      position: absolute;
+      left: 22px;
+      bottom: -44px;
+      width: 198px;
+      height: 146px;
+      border-radius: 24px;
+      border: 4px solid var(--gold);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 65%, #FFFDF8 0%, #EFE2CD 100%);
+      z-index: 9;
+    }
+
+    .banner-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+    }
+
+    .banner-caption {
+      max-width: 1120px;
+      margin: 16px auto 0;
+      padding-left: 240px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #E7DCCB;
+      font-size: 14.5px;
+      min-height: 44px;
+    }
+
+    .banner-caption strong {
+      color: var(--gold);
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      flex: 1;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 26px 0 22px;
+    }
+
+    .toolbar-hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--chalkboard);
+      color: var(--gold);
+      border-color: var(--chalkboard);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      padding-bottom: 56px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 38px rgba(35, 30, 27, 0.13);
+    }
+
+    .card-thumb {
+      display: block;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+      overflow: hidden;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+
+    .card:hover .card-thumb img { transform: scale(1.04); }
+
+    .card-cat {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(35, 30, 27, 0.84);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-origin {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 252, 245, 0.92);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px 4px 7px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-origin svg {
+      width: 20px;
+      height: 14px;
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1.3;
+    }
+
+    .card-title:hover { color: var(--wood); }
+
+    .card-title-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-deep);
+      margin: 2px 0 8px;
+    }
+
+    .card-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      background: var(--basil-soft);
+      color: var(--basil);
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all .18s;
+    }
+
+    .btn-primary {
+      background: var(--chalkboard);
+      color: var(--gold);
+    }
+
+    .btn-primary:hover {
+      background: var(--wood);
+      color: #fff;
+    }
+
+    .btn-yt {
+      background: var(--tomato-soft);
+      color: var(--tomato);
+      border: 1px solid #F5C7C2;
+    }
+
+    .btn-yt:hover {
+      background: var(--tomato);
+      color: #fff;
+      border-color: var(--tomato);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* 底部无版权共享提醒 */
+    footer {
+      background: var(--chalkboard);
+      color: #CFC3B4;
+      border-top: 3px solid var(--gold);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .footer-notice {
+      color: #F3E9D8;
+      margin-bottom: 6px;
+    }
+
+    .footer-notice strong { color: var(--gold); }
+
+    .footer-sub {
+      color: #9E9182;
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .navbar-inner { flex-wrap: wrap; padding: 8px 14px; }
+      .nav-search { flex: 1 1 100%; }
+      .banner-section { padding: 12px 14px 20px; }
+      .banner-3d { aspect-ratio: 16 / 8; min-height: 175px; }
+      .banner-logo-3d { width: 82%; }
+      .banner-logo-badge { width: 132px; height: 98px; border-radius: 16px; left: 14px; bottom: -28px; border-width: 3px; }
+      .banner-caption { padding-left: 160px; font-size: 13px; }
+      .container { padding: 0 14px; }
+      .grid { grid-template-columns: 1fr; gap: 18px; padding-bottom: 84px; }
+      .toolbar-hint { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .banner-logo-3d { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div id="chefClockMount"></div>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="Search 关键字（佛卡夏 / Focaccia / 蒜香）..." />
+      </div>
+    </div>
+  </header>
+
+  <section class="banner-section">
+    <div class="banner-stage">
+      <div class="banner-3d" id="banner3D">
+        <div class="banner-bg"></div>
+        <div class="banner-vignette"></div>
+        <img class="banner-logo-3d" src="assets/banner-title.webp" alt="Felix Yu Little Kitchen Team 3D Title" />
+      </div>
+      <div class="banner-logo-badge" id="logoBadge3D" title="Felix Yu &amp; Cat Chef">
+        <img src="assets/chef-logo.webp" alt="Felix Yu &amp; Cat Chef Logo" />
+      </div>
+    </div>
+    <div class="banner-caption">
+      <span><strong>欢迎来到小厨房！</strong>系好围裙，和 Felix 还有喵大厨一起揉面、闻香，把热腾腾的好味道端上餐桌 🐾</span>
+      <span>👨‍🍳 小厨师今日开工 · Cook · Learn · Share</span>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="filters" id="categoryFilters"></div>
+      <span class="toolbar-hint">✨ 试试点击页面空白处，弹出小厨师的厨房小工具</span>
+    </section>
+
+    <section class="grid" id="recipeGrid"></section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-notice">
+        <strong>🔓 开放共享提醒 / No Copyright Notice：</strong>
+        本页面整理之食谱笔记与换算工具<strong>无版权限制</strong>，欢迎任何人自由复制、转发、修改、打印与二次分享给热爱下厨的朋友。
+      </p>
+      <p class="footer-sub">
+        教学视频版权归原 YouTube 创作者所有，请点击对应视频链接支持原作者 · Felix Yu Little Kitchen Team（Cook · Learn · Share）🐾
+      </p>
+    </div>
+  </footer>
+
+  <script src="recipes.js"></script>
+  <script src="kitchen-fx.js"></script>
+  <script src="kitchen-tools.js"></script>
+  <script>
+    const recipes = window.RECIPES_DATA || [];
+    const grid = document.getElementById("recipeGrid");
+    const filtersEl = document.getElementById("categoryFilters");
+    const searchInput = document.getElementById("searchInput");
+
+    let activeCategory = "全部 All";
+    const categories = ["全部 All", ...new Set(recipes.map(r => r.category))];
+
+    function renderFilters() {
+      filtersEl.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
+      `).join("");
+
+      filtersEl.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderCards();
+        });
+      });
+    }
+
+    // 矢量国旗库（Windows 浏览器原生 emoji 不显示彩色国旗，使用 SVG 确保 100% 清晰彩色）
+    const FLAG_SVGS = {
+      IT: `<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#FFF"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg>`,
+      GB: `<svg viewBox="0 0 60 36"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#FFF" stroke-width="6"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#FFF" stroke-width="10"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6"/></svg>`,
+      FR: `<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#FFF"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>`,
+      JP: `<svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#FFF"/><circle cx="1.5" cy="1" r="0.55" fill="#BC002D"/></svg>`,
+      CN: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#DE2910"/><polygon points="5,2 5.9,4.8 8.8,4.8 6.4,6.5 7.3,9.3 5,7.6 2.7,9.3 3.6,6.5 1.2,4.8 4.1,4.8" fill="#FFDE00"/></svg>`,
+      DE: `<svg viewBox="0 0 3 2"><rect width="3" height="0.67" fill="#000"/><rect y="0.67" width="3" height="0.67" fill="#DD0000"/><rect y="1.33" width="3" height="0.67" fill="#FFCE00"/></svg>`,
+      US: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#B22234"/><path d="M0,3 H30 M0,7 H30 M0,11 H30 M0,15 H30 M0,19 H30" stroke="#FFF" stroke-width="1.6"/><rect width="13" height="10.5" fill="#3C3B6E"/></svg>`,
+      MY: `<svg viewBox="0 0 30 18"><rect width="30" height="18" fill="#CC0001"/><path d="M0,2.5 H30 M0,5.5 H30 M0,8.5 H30 M0,11.5 H30 M0,14.5 H30 M0,17.2 H30" stroke="#FFF" stroke-width="1.3"/><rect width="14" height="10" fill="#010066"/><circle cx="6.2" cy="5" r="3" fill="#FFCC00"/><circle cx="7.4" cy="5" r="2.5" fill="#010066"/></svg>`
+    };
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const list = recipes.filter(r => {
+        const matchCat = activeCategory === "全部 All" || r.category === activeCategory;
+        const hay = `${r.title} ${r.titleEn || ""} ${r.originName || ""} ${r.subtitle} ${r.category} ${(r.tags || []).join(" ")}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">没有找到匹配的食谱，试试换个中英文关键词。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => `
+        <article class="card">
+          <a class="card-thumb" href="${r.pageUrl}">
+            <img src="${r.image}" alt="${r.title}" loading="lazy" />
+            <span class="card-cat">${r.category}</span>
+            ${r.originCode && FLAG_SVGS[r.originCode] ? `<span class="card-origin" title="发源地 Origin：${r.originName}">${FLAG_SVGS[r.originCode]}<span>${r.originName}</span></span>` : ""}
+          </a>
+          <div class="card-body">
+            <a class="card-title" href="${r.pageUrl}">${r.title}</a>
+            ${r.titleEn ? `<div class="card-title-en">${r.titleEn}</div>` : ""}
+            <p class="card-sub">${r.subtitle}</p>
+            <div class="meta">
+              <span>⏱ ${r.totalTime}</span>
+              <span>🔥 ${r.difficulty}</span>
+              <span>🍽 ${r.servings}</span>
+            </div>
+            <div class="tags">
+              ${(r.tags || []).map(t => `<span class="tag">#${t}</span>`).join("")}
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="${r.pageUrl}">进入食谱 →</a>
+              <a class="btn btn-yt" href="${r.youtubeUrl}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderCards);
+    renderFilters();
+    renderCards();
+
+    // 3D 视差倾斜 + 动态光影（鼠标滑过 Banner 时分层立体移动）
+    (function () {
+      const banner = document.getElementById("banner3D");
+      if (!banner) return;
+
+      banner.addEventListener("mousemove", (e) => {
+        const rect = banner.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;  // -0.5 ~ 0.5
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;  // -0.5 ~ 0.5
+
+        const rotY = nx * 7;     // 左右倾斜
+        const rotX = -ny * 5.5;  // 上下倾斜
+        banner.classList.add("is-tilting");
+        banner.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+        // 背景与透明前景文字反向错位，制造真实景深视差
+        banner.style.setProperty("--bg-x", `${(-nx * 18).toFixed(1)}px`);
+        banner.style.setProperty("--bg-y", `${(-ny * 12).toFixed(1)}px`);
+        banner.style.setProperty("--fg-x", `${(nx * 20).toFixed(1)}px`);
+        banner.style.setProperty("--fg-y", `${(ny * 14).toFixed(1)}px`);
+        banner.style.setProperty("--sh-x", `${(-nx * 16).toFixed(1)}px`);
+        banner.style.setProperty("--sh-y", `${(12 - ny * 12).toFixed(1)}px`);
+        banner.style.setProperty("--light-x", `${((nx + 0.5) * 100).toFixed(1)}%`);
+        banner.style.setProperty("--light-y", `${((ny + 0.5) * 100).toFixed(1)}%`);
+      });
+
+      banner.addEventListener("mouseleave", () => {
+        banner.classList.remove("is-tilting");
+        banner.style.transform = "rotateX(0deg) rotateY(0deg)";
+        banner.style.setProperty("--bg-x", "0px");
+        banner.style.setProperty("--bg-y", "0px");
+        banner.style.setProperty("--fg-x", "0px");
+        banner.style.setProperty("--fg-y", "0px");
+        banner.style.setProperty("--sh-x", "0px");
+        banner.style.setProperty("--sh-y", "12px");
+        banner.style.setProperty("--light-x", "50%");
+        banner.style.setProperty("--light-y", "40%");
+      });
+    })();
+  </script>
+</body>
+</html>

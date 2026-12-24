@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>意大利圣诞潘娜托尼面包 (Panettone) · Felix Yu Little Kitchen</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="意大利圣诞潘娜托尼面包 · Felix Yu Little Kitchen" />
+  <meta property="og:description" content="云朵手撕拉丝圣诞高顶甜面包，一键切换简易家庭鲜橙版与传统 Biga 老面种进阶版。" />
+  <meta property="og:image" content="cover.webp" />
+  <style>
+    :root {
+      --bg: #FAF5EC;
+      --chalkboard: #231E1B;
+      --chalkboard-soft: #312A25;
+      --surface: #FFFFFF;
+      --warm: #F4EBDD;
+      --ink: #26201C;
+      --muted: #6C5F54;
+      --gold: #E8AD26;
+      --gold-deep: #B97B16;
+      --gold-soft: #FDF5E0;
+      --wood: #9E6431;
+      --basil: #4A7836;
+      --basil-soft: #EAF3E5;
+      --tomato: #C93B2B;
+      --border: #E6DAC8;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(35, 30, 27, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--chalkboard);
+      border-bottom: 3px solid var(--gold);
+      padding: 10px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-logo {
+      width: 54px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: contain;
+      object-position: center bottom;
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.38);
+      background: #FAF3E6;
+      flex-shrink: 0;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: #FBF7F0;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .back-link small {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .back-link:hover { color: var(--gold); }
+
+    .yt-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .yt-pill {
+      text-decoration: none;
+      background: var(--tomato);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: opacity .2s;
+      white-space: nowrap;
+    }
+
+    .yt-pill.alt {
+      background: #3B302A;
+      border: 1px solid rgba(232, 173, 38, 0.55);
+      color: #F3E9D8;
+    }
+
+    .yt-pill:hover { opacity: 0.9; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 24px 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--warm);
+      border: 1px solid var(--border);
+    }
+
+    .hero-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-deep);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(23px, 3vw, 31px);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-en {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--wood);
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--warm);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-label { font-size: 11.5px; color: var(--muted); }
+    .stat-val { font-size: 14px; font-weight: 800; color: var(--ink); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* 桌面端：左右两栏独立上下滚动 */
+    .split-pane {
+      max-height: calc(100vh - 92px);
+      overflow-y: auto;
+      position: sticky;
+      top: 74px;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #D2B88C transparent;
+    }
+
+    .split-pane::-webkit-scrollbar { width: 7px; }
+    .split-pane::-webkit-scrollbar-track { background: transparent; }
+    .split-pane::-webkit-scrollbar-thumb { background: #D6C2A3; border-radius: 999px; }
+    .split-pane::-webkit-scrollbar-thumb:hover { background: var(--gold-deep); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .h2-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-deep);
+    }
+
+    /* 模具选购推荐（紧凑折叠条，不占版面，手机端同样清爽） */
+    .mold-accordion {
+      background: #F1F8EE;
+      border: 1.5px solid #B7D8A8;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .mold-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #25411A;
+      user-select: none;
+    }
+
+    .mold-accordion summary::-webkit-details-marker { display: none; }
+
+    .mold-summary-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--basil);
+      background: #FFFFFF;
+      border: 1px solid #C5DFB9;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mold-accordion[open] .mold-summary-hint::after { content: " ▴"; }
+    .mold-accordion:not([open]) .mold-summary-hint::after { content: " ▾"; }
+
+    .mold-list {
+      display: grid;
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+
+    .mold-row {
+      background: #FFFFFF;
+      border: 1px solid #DCEAD5;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.2px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .mold-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      background: var(--warm);
+      color: var(--wood);
+    }
+
+    .mold-tag.best { background: var(--basil); color: #fff; }
+    .mold-tag.warn { background: #FDEEEC; color: var(--tomato); }
+
+    /* 重要提醒 / 避坑指南卡片 */
+    .alert-card {
+      background: #FFF8EE;
+      border: 2px solid #E8A848;
+      border-left: 6px solid var(--tomato);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .alert-card h2 {
+      font-size: 18.5px;
+      color: var(--tomato);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .watchout-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .watchout-list li {
+      background: #FFFFFF;
+      border: 1px solid #F1DEC2;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .watchout-list li strong { color: #9C2F22; }
+
+    .my-note-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #E5CFAF;
+    }
+
+    .my-note-wrap label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--wood);
+      margin-bottom: 6px;
+    }
+
+    .my-note-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-io-btn {
+      border: 1px solid #DEC6A4;
+      background: #FFFDF9;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all .16s;
+    }
+
+    .note-io-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--chalkboard);
+    }
+
+    .my-note-wrap textarea {
+      width: 100%;
+      min-height: 62px;
+      padding: 9px 12px;
+      border: 1.5px solid #E5CFAF;
+      border-radius: 10px;
+      background: #FFFDF9;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .my-note-wrap textarea:focus { border-color: var(--gold-deep); }
+
+    /* 配料换算区 */
+    .scaler-box {
+      background: var(--chalkboard);
+      color: #FBF7F0;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .scaler-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .scaler-row label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FBF7F0;
+    }
+
+    .scaler-row label small {
+      display: block;
+      font-size: 11px;
+      color: #CFC3B4;
+      font-weight: 500;
+    }
+
+    .flour-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flour-input-wrap input {
+      width: 92px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: right;
+      color: var(--chalkboard);
+      background: #FFFDF7;
+    }
+
+    .preset-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      min-width: 74px;
+      padding: 6px 6px;
+      border: 1px solid rgba(232, 173, 38, 0.45);
+      background: var(--chalkboard-soft);
+      color: #F3E9D8;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      background: var(--gold);
+      color: var(--chalkboard);
+      border-color: var(--gold);
+    }
+
+    .toggle-label {
+      font-size: 11px;
+      color: #CFC3B4;
+      margin: 8px 0 4px;
+      font-weight: 600;
+    }
+
+    .mode-toggle {
+      display: flex;
+      gap: 5px;
+      background: var(--chalkboard-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mode-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      color: #CFC3B4;
+      line-height: 1.3;
+    }
+
+    .mode-btn.active {
+      background: var(--basil);
+      color: #fff;
+    }
+
+    .ratio-note {
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .ing-group-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--basil);
+      background: var(--basil-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin: 12px 0 8px;
+    }
+
+    .ing-list { list-style: none; }
+
+    .ing-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    .ing-item:last-child { border-bottom: none; }
+
+    .ing-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .ing-item input[type="checkbox"] {
+      margin-top: 5px;
+      accent-color: var(--basil);
+    }
+
+    .ing-name-en {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .ing-item input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: #A4988D;
+    }
+
+    .ing-amt {
+      font-weight: 800;
+      color: var(--wood);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .ing-alt-unit {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .tl-item {
+      background: var(--warm);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tl-step { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .tl-time { font-size: 15px; font-weight: 800; color: var(--ink); margin: 2px 0; }
+    .tl-temp { font-size: 11.5px; color: var(--wood); font-weight: 700; }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #FFFDF9;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--chalkboard);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title { font-size: 16.5px; font-weight: 800; }
+    .step-title-en { font-size: 12.5px; font-weight: 600; color: var(--gold-deep); margin-left: 4px; }
+
+    .timer-btn {
+      border: 1px solid var(--basil);
+      background: var(--basil-soft);
+      color: var(--basil);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .timer-btn.running {
+      background: var(--basil);
+      color: #fff;
+    }
+
+    .step-body {
+      font-size: 14.8px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .tip-box {
+      background: var(--basil-soft);
+      border-left: 3.5px solid var(--basil);
+      padding: 10px 13px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+      color: #2B4520;
+    }
+
+    .ref-videos {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ref-video-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color .2s;
+    }
+
+    .ref-video-item:hover { border-color: var(--tomato); }
+    .ref-video-item small { display: block; color: var(--muted); font-size: 12px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--warm);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .note-banner {
+      background: var(--gold-soft);
+      border: 1px solid #ECD599;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #6B4D10;
+      margin-top: 14px;
+    }
+
+    footer {
+      background: var(--chalkboard);
+      color: #CFC3B4;
+      border-top: 3px solid var(--gold);
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .footer-inner { max-width: 920px; margin: 0 auto; }
+    .footer-notice { color: #F3E9D8; margin-bottom: 5px; }
+    .footer-notice strong { color: var(--gold); }
+    .footer-sub { color: #9E9182; font-size: 12px; }
+
+    @media (max-width: 880px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+      .split-pane {
+        max-height: none;
+        overflow-y: visible;
+        position: static;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 14px; }
+      .yt-links-bar { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+      .container { padding: 16px 12px 88px; }
+      .hero, .card, .alert-card { padding: 15px; border-radius: 14px; margin-bottom: 16px; }
+      .stats { gap: 8px; }
+      .stat { padding: 8px 10px; }
+      .stat-val { font-size: 13px; }
+      table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .mold-accordion summary { padding: 10px 12px; font-size: 13px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="../../index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <img class="mini-logo" src="../../assets/chef-logo.webp" alt="Felix Yu Cat Chef Logo" />
+          <span class="back-link">
+            ← 返回食谱主页 Back to Home
+            <small>Felix Yu · Little Kitchen Team</small>
+          </span>
+        </a>
+      </div>
+      <div class="yt-links-bar">
+        <a class="yt-pill" href="https://www.youtube.com/watch?v=UgUrbnVUGek" target="_blank" rel="noopener noreferrer">▶ 简易鲜橙版</a>
+        <a class="yt-pill alt" href="https://www.youtube.com/watch?v=6cOV4VnSky4" target="_blank" rel="noopener noreferrer">▶ 进阶 Biga 版</a>
+        <a class="yt-pill alt" href="https://www.youtube.com/watch?v=GxJCP6S0pH4" target="_blank" rel="noopener noreferrer">▶ 爱马仕版</a>
+        <a class="yt-pill alt" href="https://www.youtube.com/watch?v=y5x8-_DY0_s" target="_blank" rel="noopener noreferrer">▶ 经典果干版</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-img" src="cover.webp" alt="意大利圣诞潘娜托尼面包成品图 Italian Panettone Bread" />
+      <div>
+        <div class="hero-kicker">Italian Christmas Classic · 意大利圣诞经典</div>
+        <h1>意大利潘娜托尼面包</h1>
+        <div class="hero-en">Italian Christmas Panettone Bread (Easy Home &amp; Traditional Biga)</div>
+        <p class="hero-desc">
+          源自米兰、被称为“面包界爱马仕”的圣诞高顶甜面包！满满<strong>蛋黄与鲜橙皮香（Egg Yolk &amp; Citrus Zest）</strong>、柔韧拉丝如云朵（<strong>Cotton-Like Pull-Apart Crumb</strong>）。本页整合 4 部高口碑教学，支持一键切换<strong>「🍊 简易家庭版」</strong>与<strong>「👑 进阶比加种 Biga 版」</strong>！
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">烘烤温度 Oven Temp</div>
+            <div class="stat-val">170–175°C (340°F)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">烘烤时长 Bake Time</div>
+            <div class="stat-val">35–42 分钟 min</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">推荐模具 Panettone Mold</div>
+            <div class="stat-val">2 个中号纸模（约 11×9cm）</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">关键工序 Signature Step</div>
+            <div class="stat-val">出炉倒挂冷却 Upside-Down</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- 左侧：独立滚动区（自动配料换算 + 简易/进阶Biga双模式切换） -->
+      <aside class="split-pane">
+        <div class="card" style="margin-bottom: 0;">
+          <h2>⚖️ 自动配料换算 <span class="h2-en">Ingredient Scaler</span></h2>
+
+          <div class="scaler-box">
+            <div class="scaler-row">
+              <label for="flourInput">
+                输入总面粉用量
+                <small>Total Bread Flour (Base 300g)</small>
+              </label>
+              <div class="flour-input-wrap">
+                <input id="flourInput" type="number" min="150" max="1500" step="50" value="300" />
+                <span>g</span>
+              </div>
+            </div>
+
+            <div class="preset-btns" id="presetBtns">
+              <button class="preset-btn" data-flour="150">单颗小份 150g</button>
+              <button class="preset-btn active" data-flour="300">标准2颗 300g</button>
+              <button class="preset-btn" data-flour="450">3颗大份 450g</button>
+              <button class="preset-btn" data-flour="600">送礼4颗 600g</button>
+            </div>
+
+            <div class="toggle-label">做法模式 Method Mode：</div>
+            <div class="mode-toggle" id="methodToggle">
+              <button class="mode-btn active" data-method="easy">🍊 简易家庭鲜橙版<br/>Easy Home Method</button>
+              <button class="mode-btn" data-method="biga">👑 进阶比加种版<br/>Traditional Biga</button>
+            </div>
+
+            <div class="toggle-label">果干风味 Fruit Aroma Mode：</div>
+            <div class="mode-toggle" id="aromaToggle">
+              <button class="mode-btn active" data-aroma="orange">🍊 鲜橙汁+朗姆香精<br/>Alcohol-Free</button>
+              <button class="mode-btn" data-aroma="rum">🥃 黑朗姆酒浸泡<br/>Dark Rum</button>
+            </div>
+
+            <div class="ratio-note" id="scaleSummary">当前比例 Scale：1.00×（300g 高筋面粉）</div>
+          </div>
+
+          <div id="preFermentWrap"></div>
+
+          <div class="ing-group-title">主面团 · Main Enriched Dough</div>
+          <ul class="ing-list" id="doughList"></ul>
+
+          <div class="ing-group-title">柑橘果干与表面装饰 · Fruits &amp; Topping</div>
+          <ul class="ing-list" id="fruitList"></ul>
+
+          <div class="note-banner">
+            <strong>酵母铁律 Yeast Rule：</strong>潘娜托尼属于高糖高油面团，务必使用<strong>耐高糖即发干酵母（Osmotolerant / Gold Instant Yeast）</strong>，普通低糖酵母会严重发酵缓慢甚至发不起来！
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧：独立滚动区（紧凑模具折叠条 + 重要提醒 + 时间轴 + 步骤解说 + 替代食材 + 4部参考视频） -->
+      <div class="split-pane">
+        <details class="mold-accordion">
+          <summary>
+            <span>🧁 推荐模具：<strong>11×9 cm 潘娜托尼硬质波纹纸模（×2）</strong></span>
+            <span class="mold-summary-hint">平替与避坑</span>
+          </summary>
+          <div class="mold-list">
+            <div class="mold-row"><span class="mold-tag best">⭐ 最推荐</span><strong>11×9 cm 专用硬质波纹纸模 (Paper Panettone Molds)：</strong>免抹油、导热柔和，出炉可直接插 2 根竹签穿透纸模倒挂！</div>
+            <div class="mold-row"><span class="mold-tag">🏠 平替</span><strong>6 寸活底戚风圆模 + 烘焙纸围高 5cm：</strong>家里没纸模也能烤出高顶蘑菇云（出炉先轻脱模再插签倒挂）。</div>
+            <div class="mold-row"><span class="mold-tag warn">⚠️ 避坑</span><strong>忌用太矮的浅模且不加高围边：</strong>二发和入炉爆发力极强，模具太矮会溢流塌顶。</div>
+          </div>
+        </details>
+
+        <section class="alert-card">
+          <h2>⚠️ 重要提醒与避坑关键 <span class="h2-en">Critical Watch-Outs</span></h2>
+          <ul class="watchout-list">
+            <li><strong>1. 必须使用「耐高糖酵母」（Gold / Osmotolerant Yeast）：</strong>普通酵母在 20% 糖 + 25% 黄油环境下容易被渗透压抑制；选金色包装耐高糖干酵母最稳。</li>
+            <li><strong>2. 「后油法」揉出手套膜（Late-Butter &amp; Windowpane）：</strong>黄油一定要等面团先揉出<strong>粗膜</strong>后再分 2–3 次加入，否则油脂裹住面粉根本出不了筋，烤不出长丝。</li>
+            <li><strong>3. 严格控制面温（≤ 26°C / 79°F）：</strong>天气热或厨师机揉面久时，提前把牛奶、橙汁、鸡蛋冷藏，防止黄油融化造成面团粘烂出油。</li>
+            <li><strong>4. 出炉必须「倒挂冷却」（Upside-Down Cooling）：</strong>这是潘娜托尼最灵魂的一步！出炉趁热用 2 根长竹签横向穿过底部纸模，倒吊在两个高锅/高杯之间冷却 <strong>2–3 小时</strong>，否则高顶蘑菇云会瞬间塌腰！</li>
+            <li><strong>5. 烤前十字划口 + 放冷黄油块：</strong>二发至 8–9 分满后，顶部轻轻划“十”字，中心放一小块冰黄油，170°C 烘烤至上色后（约 18 分钟）及时盖锡纸防焦顶。</li>
+          </ul>
+          <div class="my-note-wrap">
+            <label for="personalRecipeNote">
+              <span>📝 我的厨房小记（自动保存在本机）· Personal Notes</span>
+              <span class="my-note-actions">
+                <span id="noteSaveHint" style="color: var(--basil); font-weight: 600;"></span>
+                <button type="button" class="note-io-btn" id="exportNoteBtn">💾 导出 .txt</button>
+                <button type="button" class="note-io-btn" id="importNoteBtn">📂 导入 .txt</button>
+                <input type="file" id="importNoteFile" accept=".txt,text/plain" style="display:none;" />
+              </span>
+            </label>
+            <textarea id="personalRecipeNote" placeholder="记录你用的纸模尺寸、二发花了多久、烤箱是否偏高、倒挂用什么工具撑起..."></textarea>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>⏱ 时间与温度总览 <span class="h2-en">Time &amp; Temperature</span></h2>
+          <div class="timeline-bar">
+            <div class="tl-item">
+              <div class="tl-step">0. Biga 种（进阶版）</div>
+              <div class="tl-time">隔夜 12–16h</div>
+              <div class="tl-temp">4°C 冷藏 / 室温 3h</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">1. 揉面出膜 Kneading</div>
+              <div class="tl-time">18–25 分钟</div>
+              <div class="tl-temp">面温 ≤ 26°C</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">2. 一次发酵 1st Proof</div>
+              <div class="tl-time">60–90 分钟</div>
+              <div class="tl-temp">28°C 温暖处 2 倍大</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">3. 入模二发 Final Proof</div>
+              <div class="tl-time">60–90 分钟</div>
+              <div class="tl-temp">发至纸模 8–9 分满</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">4. 烘烤 Baking</div>
+              <div class="tl-time">35–42 分钟</div>
+              <div class="tl-temp">170–175°C 中下层</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-step">5. 倒挂冷却 Hang Cool</div>
+              <div class="tl-time">2–3 小时</div>
+              <div class="tl-temp">定型防塌腰</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>👨‍🍳 详细步骤与原理解说 <span class="h2-en">Step-by-Step &amp; Science</span></h2>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">1</span>
+                <span class="step-title">果干浸泡 &amp; 准备比加种（进阶版） <span class="step-title-en">Soak Fruits &amp; Optional Biga</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="30">⏱ 30 分钟泡果干</button>
+            </div>
+            <p class="step-body">
+              <strong>果干准备：</strong>将葡萄干、蔓越莓干与糖渍橙皮丁用<strong>鲜榨橙汁 + 朗姆酒香精</strong>（或黑朗姆酒）浸泡至少 30 分钟，用前彻底沥干并擦干水分。<br/>
+              <strong>仅「进阶 Biga 版」需提前一晚：</strong>将 Biga 种的高筋面粉、水与微量干酵母粗略拌成偏干絮状团（无需揉光），密封室温发酵 1 小时后转 <strong>4°C 冰箱冷藏 12–16 小时</strong>，内部充满蜂窝状气孔即可使用。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>Biga（意大利干性老面种）能带来极佳的面筋延展性、天然酸甜麦香，还能让成品室温放 3–5 天依然柔软不老化！赶时间选「简易家庭版」也同样非常松软好吃。
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">2</span>
+                <span class="step-title">主面团搅拌 + 后油法出手套膜 <span class="step-title-en">Main Dough &amp; Windowpane Stage</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="20">⏱ 20 分钟揉面计时</button>
+            </div>
+            <p class="step-body">
+              搅拌缸放入高筋面粉、细砂糖、蜂蜜、耐高糖酵母、鸡蛋/蛋黄、鲜橙汁（与牛奶）、橙皮屑（若做 Biga 版则把 Biga 种撕小块一起加入）。先低速成团，转中速揉 8–10 分钟至拉出厚膜（粗膜）。加入<strong>盐</strong>和软化<strong>无盐黄油（分 2–3 次加入）</strong>，继续中高速揉至面团光滑有弹性、能拉出透光且破口光滑的<strong>手套膜（Windowpane）</strong>。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>潘娜托尼要靠高强度面筋网来撑起大量黄油、蛋黄和果干的重量；拉出手套膜后，撕开面包才会呈现丝绸般的长条手撕拉丝（Cotton Crumb）。
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">3</span>
+                <span class="step-title">低速揉入沥干果干 &amp; 一次发酵 <span class="step-title-en">Incorporate Fruits &amp; Bulk Proof</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="75">⏱ 75 分钟一发计时</button>
+            </div>
+            <p class="step-body">
+              将吸干水分的果干倒入面团，<strong>低速搅拌 30 秒</strong>或手折叠揉匀（避免打碎果干把面团染黑）。收圆放入抹油大盆，盖保鲜膜置于 <strong>28°C 温暖处发酵 60–90 分钟</strong>，至体积膨胀至 <strong>2–2.5 倍大</strong>（手指沾粉戳洞不回缩不塌陷）。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>高油高糖面团发酵速度比普通吐司慢，<strong>看状态（2 倍大）比死盯时间更重要</strong>！
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">4</span>
+                <span class="step-title">分割滚圆、入纸模与二次发酵 <span class="step-title-en">Shaping &amp; Final Proof in Mold</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="75">⏱ 75 分钟二发计时</button>
+            </div>
+            <p class="step-body">
+              面团轻拍排气，按纸模大小均分（300g 粉总量约分成 2 份，每份约 340–360g），把表面露出的果干尽量塞进内部（防烤焦），收紧滚圆放入<strong>潘娜托尼专用硬纸模（Panettone Paper Mold）</strong>，约占纸模 1/2 高度。置于温暖湿润处（约 30°C，湿度 75%）二次发酵 <strong>60–90 分钟</strong>，至顶部圆顶高出或齐平纸模边缘（约 8–9 分满）。
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>收圆时把外露葡萄干藏进面皮里，烤完表面才会金黄均匀、没有焦黑苦点。
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">5</span>
+                <span class="step-title">十划口放黄油块 &amp; 烘烤 <span class="step-title-en">Cross-Score, Butter Pat &amp; Bake</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="18">⏱ 18 分钟盖锡纸</button>
+              <button class="timer-btn" data-minutes="38">⏱ 38 分钟烘烤计时</button>
+            </div>
+            <p class="step-body">
+              烤箱提前预热 <strong>170–175°C (340°F)</strong>。二发好后，在圆顶轻轻用锋利割包刀划一个浅“十”字（<strong>Cross-Score</strong>），中心放一小块<strong>冷黄油（约 5g）</strong>（也可刷蛋液撒珍珠糖/杏仁片）。放烤箱<strong>中下层</strong>烘烤 <strong>35–42 分钟</strong>；约 15–18 分钟顶部上色金黄后及时加盖锡纸。探针测中心温度达 <strong>90–92°C</strong> 或竹签插出干爽即可出炉！
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>十字划口 + 冷黄油在高温下受热融化，能帮助面包顶部均匀对称地冲高绽放，形成标志性的优雅裂纹蘑菇顶。
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-header">
+              <div class="step-title-wrap">
+                <span class="step-num">6</span>
+                <span class="step-title">出炉立刻倒挂冷却（防塌关键！） <span class="step-title-en">Upside-Down Cooling</span></span>
+              </div>
+              <button class="timer-btn" data-minutes="120">⏱ 2 小时倒挂冷却</button>
+            </div>
+            <p class="step-body">
+              面包出炉后<strong>不要等凉</strong>，立刻用 2 根结实的长竹签或金属烤签，距底部约 2cm 处平行穿透纸模和面包底部，迅速<strong>翻转倒挂</strong>在两个高度足够的大锅/高杯之间，彻底冷却 <strong>2–3 小时</strong>后再取下竹签。室温完全凉透后密封保存，次日手撕拉丝与橙香最迷人！
+            </p>
+            <div class="tip-box">
+              <strong>原理解说 Why：</strong>刚出炉的潘娜托尼极其轻盈柔软，靠重力向下拉扯冷却，才能把内部蜂窝拉长定型、维持饱满高挑的圆顶不回缩！
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>🔄 替代食材对照表 <span class="h2-en">Ingredient Substitutions</span></h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 26%;">原配方食材 Original</th>
+                <th style="width: 34%;">替代方案 Substitute</th>
+                <th>风味与操作说明 Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>潘娜托尼纸模</strong><br/><small>Paper Panettone Mold</small></td>
+                <td>6 寸加高戚风活底圆模（内壁用烘焙纸加高 5cm）或耐烤纸杯</td>
+                <td>硬纸模导热温和且方便插竹签倒挂；用金属模的话出炉需先轻脱模再插签倒挂。</td>
+              </tr>
+              <tr>
+                <td><strong>黑朗姆酒 Dark Rum</strong><br/><small>浸泡果干用</small></td>
+                <td><strong>鲜榨橙汁（Fresh Orange Juice）+ 朗姆酒香精（Rum Flavour）1 tsp</strong></td>
+                <td>完全无酒精，橙香与蛋黄奶香超级搭，参考视频 3（阿栗食谱）就是主打鲜橙香气！</td>
+              </tr>
+              <tr>
+                <td><strong>糖渍橙皮丁</strong><br/><small>Candied Orange Peel</small></td>
+                <td>新鲜橙子擦皮屑（Orange Zest，只要橙色表层不要白色苦囊）+ 蔓越莓干</td>
+                <td>新鲜橙皮精油香气极其清新，比市售偏甜的糖渍橙皮更清爽不腻。</td>
+              </tr>
+              <tr>
+                <td><strong>耐高糖干酵母</strong><br/><small>Osmotolerant Yeast</small></td>
+                <td>鲜酵母（Fresh Yeast，用量为干酵母的 3 倍）</td>
+                <td>切勿直接用低糖酵母替代，高糖面团极易发酵失败。</td>
+              </tr>
+              <tr>
+                <td><strong>蜂蜜 Honey</strong><br/><small>约 15g</small></td>
+                <td>转化糖浆、枫糖浆或等量细砂糖</td>
+                <td>蜂蜜有天然保湿效果（Hygroscopic），能让面包放几天依旧松软湿润。</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>🎬 参考 YouTube 教学视频（4 部精选） <span class="h2-en">Reference Videos</span></h2>
+          <div class="ref-videos">
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=UgUrbnVUGek" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>1. 3 个橙子、4 颗鸡蛋、最简易实用的圣诞潘娜托尼【阿栗食谱365】</strong>
+                <small>家庭新手友好 · 鲜橙香气浓郁 · 轻松上手</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=6cOV4VnSky4" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>2. 进阶版潘娜托尼 · Traditional Panettone with Biga</strong>
+                <small>传统意大利 Biga 老面种做法 · 拉丝组织与风味进阶必看</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=GxJCP6S0pH4" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>3. 圣诞专属面包潘娜托尼来啦！吃了它你就知道爱马仕面包不算啥！</strong>
+                <small>高油高蛋黄质感解析与成型细节参考</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+            <a class="ref-video-item" href="https://www.youtube.com/watch?v=y5x8-_DY0_s" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>4. 意大利果干面包 - 潘娜朵妮 - Panettone Bread</strong>
+                <small>经典意式果干面包步骤演示</small>
+              </div>
+              <span class="yt-pill">▶ 观看</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-notice">
+        <strong>🔓 开放共享提醒 / No Copyright Notice：</strong>
+        本食谱页面与自动换算工具为个人整理分享，<strong>无版权限制</strong>，欢迎自由复制、转发、修改、打印及分享给亲友。
+      </p>
+      <p class="footer-sub">
+        参考教学视频版权归原 YouTube 创作者所有，欢迎点击上方视频链接支持原作者 · Felix Yu Little Kitchen Team（Cook · Learn · Share）🐾
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const BASE_FLOUR = 300;
+    const flourInput = document.getElementById("flourInput");
+    const presetBtns = document.querySelectorAll(".preset-btn");
+    const methodBtns = document.querySelectorAll("#methodToggle .mode-btn");
+    const aromaBtns = document.querySelectorAll("#aromaToggle .mode-btn");
+    const preFermentWrap = document.getElementById("preFermentWrap");
+    const doughList = document.getElementById("doughList");
+    const fruitList = document.getElementById("fruitList");
+    const scaleSummary = document.getElementById("scaleSummary");
+
+    let methodMode = "easy";   // easy | biga
+    let aromaMode = "orange";  // orange (alcohol-free) | rum
+
+    function fmt(n) {
+      if (Math.abs(n - Math.round(n)) < 0.05) return String(Math.round(n));
+      return n.toFixed(1).replace(/\.0$/, "");
+    }
+
+    const renderList = (arr) => arr.map(it => `
+      <li class="ing-item">
+        <label><input type="checkbox" /><span><strong>${it.name}</strong><span class="ing-name-en">${it.en}</span></span></label>
+        <span class="ing-amt">${it.val}<span class="ing-alt-unit">${it.alt || ""}</span></span>
+      </li>
+    `).join("");
+
+    function renderIngredients() {
+      const flour = Math.max(100, Number(flourInput.value) || BASE_FLOUR);
+      const r = flour / BASE_FLOUR;
+
+      const mLabel = methodMode === "easy" ? "简易家庭鲜橙版" : "进阶 Biga 种版";
+      const aLabel = aromaMode === "orange" ? "无酒精鲜橙香精" : "黑朗姆酒";
+      scaleSummary.textContent = `当前比例 Scale：${r.toFixed(2)}×（总高筋粉 ${flour}g · ${mLabel} · ${aLabel}）`;
+
+      presetBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.flour) === flour));
+
+      if (methodMode === "biga") {
+        // Biga 占总面粉 30%（90g / 300g），主面团占 70%（210g / 300g）
+        const bigaItems = [
+          { name: "高筋面粉（Biga 种）", en: "Bread Flour (for Biga)", val: `${fmt(90 * r)} g`, alt: "占总粉 30%" },
+          { name: "清水（室温）", en: "Water (Room Temp)", val: `${fmt(45 * r)} ml`, alt: "50% 水合偏干种" },
+          { name: "耐高糖干酵母", en: "Osmotolerant Instant Yeast", val: `${fmt(1 * r)} g`, alt: "约 1/4 tsp" }
+        ];
+        preFermentWrap.innerHTML = `
+          <div class="ing-group-title">比加老面种（提前一晚） · Biga Pre-Ferment</div>
+          <ul class="ing-list">${renderList(bigaItems)}</ul>
+        `;
+      } else {
+        preFermentWrap.innerHTML = "";
+      }
+
+      const mainFlourBase = methodMode === "biga" ? 210 : 300;
+      const mainYeastBase = methodMode === "biga" ? 3.5 : 4.5;
+      const milkBase = methodMode === "biga" ? 45 : 70;
+
+      const doughItems = [
+        { name: "高筋面粉（高蛋白 ≥12.5%）", en: "High-Protein Bread Flour", val: `${fmt(mainFlourBase * r)} g`, alt: methodMode === "biga" ? "占总粉 70%" : "总粉 100%" },
+        { name: "耐高糖即发干酵母", en: "Osmotolerant Instant Yeast", val: `${fmt(mainYeastBase * r)} g`, alt: "金色包装耐高糖" },
+        { name: "细砂糖", en: "Caster Sugar", val: `${fmt(55 * r)} g`, alt: "少甜恰到好处" },
+        { name: "蜂蜜", en: "Honey", val: `${fmt(15 * r)} g`, alt: "保湿增香" },
+        { name: "蛋黄 + 全蛋（室温/微冰）", en: "Egg Yolks + Whole Egg", val: `${fmt(2 * r)} 蛋黄 + ${fmt(1 * r)} 全蛋`, alt: `总蛋液约 ${fmt(90 * r)} g` },
+        { name: "全脂牛奶", en: "Full Cream Milk", val: `${fmt(milkBase * r)} ml`, alt: "视面粉吸水微调" },
+        { name: "鲜榨橙汁", en: "Fresh Orange Juice", val: `${fmt(45 * r)} ml`, alt: "约 1 颗甜橙" },
+        { name: "新鲜橙皮屑（只要表层）", en: "Fresh Orange Zest", val: `${fmt(1.5 * r)} 颗橙`, alt: "柑橘香气灵魂" },
+        { name: "细盐", en: "Fine Salt", val: `${fmt(3.5 * r)} g`, alt: "出粗膜后再加" },
+        { name: "无盐黄油（软化 · 后油法）", en: "Unsalted Butter (Softened)", val: `${fmt(75 * r)} g`, alt: "分 2–3 次揉入" },
+        { name: "香草精", en: "Vanilla Extract", val: `${fmt(1 * r)} tsp`, alt: "约 5ml" }
+      ];
+
+      const fruitItems = [
+        { name: "葡萄干 + 蔓越莓干", en: "Raisins &amp; Dried Cranberries", val: `${fmt(90 * r)} g`, alt: "泡软彻底擦干" },
+        { name: "糖渍橙皮丁", en: "Candied Orange Peel", val: `${fmt(45 * r)} g`, alt: "切小丁" },
+        ...(aromaMode === "orange"
+          ? [
+              { name: "泡果干用：鲜橙汁 + 朗姆香精", en: "Orange Juice + Rum Flavour", val: `${fmt(30 * r)}ml + ${fmt(1 * r)}tsp`, alt: "无酒精酒香" }
+            ]
+          : [
+              { name: "泡果干用：黑朗姆酒", en: "Dark Rum (for Soaking)", val: `${fmt(35 * r)} ml`, alt: "隔夜更醇香" }
+            ]),
+        { name: "顶部十字放：冷黄油块", en: "Cold Butter Pat (for Top Score)", val: `${fmt(10 * r)} g`, alt: "每颗约 5g" }
+      ];
+
+      doughList.innerHTML = renderList(doughItems);
+      fruitList.innerHTML = renderList(fruitItems);
+    }
+
+    flourInput.addEventListener("input", renderIngredients);
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        flourInput.value = btn.dataset.flour;
+        renderIngredients();
+      });
+    });
+
+    methodBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        methodMode = btn.dataset.method;
+        methodBtns.forEach(b => b.classList.toggle("active", b === btn));
+        renderIngredients();
+      });
+    });
+
+    aromaBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        aromaMode = btn.dataset.aroma;
+        aromaBtns.forEach(b => b.classList.toggle("active", b === btn));
+        renderIngredients();
+      });
+    });
+
+    // 步骤倒计时器
+    document.querySelectorAll(".timer-btn").forEach(btn => {
+      let intervalId = null;
+      let remaining = 0;
+      const defaultMins = Number(btn.dataset.minutes);
+      const origText = btn.textContent;
+
+      btn.addEventListener("click", () => {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+          btn.classList.remove("running");
+          btn.textContent = origText;
+          return;
+        }
+        remaining = defaultMins * 60;
+        btn.classList.add("running");
+        const tick = () => {
+          const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+          const s = String(remaining % 60).padStart(2, "0");
+          btn.textContent = `⏳ ${m}:${s}（点此停止）`;
+          if (remaining <= 0) {
+            clearInterval(intervalId);
+            intervalId = null;
+            btn.classList.remove("running");
+            btn.textContent = `🔔 ${defaultMins} 分钟到！`;
+            if (window.playKitchenBell) window.playKitchenBell();
+            return;
+          }
+          remaining--;
+        };
+        tick();
+        intervalId = setInterval(tick, 1000);
+      });
+    });
+
+    // 个人厨房小记（自动保存 + 导出/导入 .txt）
+    (function () {
+      const KEY = "felix_kitchen_note_panettone";
+      const EXPORT_NAME = "意大利潘娜托尼面包-厨房小记.txt";
+      const noteEl = document.getElementById("personalRecipeNote");
+      const hintEl = document.getElementById("noteSaveHint");
+      const exportBtn = document.getElementById("exportNoteBtn");
+      const importBtn = document.getElementById("importNoteBtn");
+      const fileInput = document.getElementById("importNoteFile");
+      if (!noteEl) return;
+
+      let saveTimer = null;
+      function showHint(msg) {
+        hintEl.textContent = msg;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { hintEl.textContent = ""; }, 2200);
+      }
+
+      try { noteEl.value = localStorage.getItem(KEY) || ""; } catch (_) {}
+
+      noteEl.addEventListener("input", () => {
+        try { localStorage.setItem(KEY, noteEl.value); } catch (_) {}
+        showHint("已自动保存 ✓");
+      });
+
+      exportBtn.addEventListener("click", () => {
+        if (!noteEl.value.trim()) { showHint("还没有内容可导出"); return; }
+        const blob = new Blob([noteEl.value], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = EXPORT_NAME;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showHint("已导出 .txt ✓");
+      });
+
+      importBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          noteEl.value = String(reader.result || "");
+          try { localStorage.setItem(KEY, noteEl.value); } catch (_) {}
+          showHint("已导入并保存 ✓");
+          fileInput.value = "";
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+    })();
+
+    renderIngredients();
+  </script>
+  <script src="../../kitchen-fx.js"></script>
+  <script src="../../kitchen-tools.js"></script>
+</body>
+</html>
