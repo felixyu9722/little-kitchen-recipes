@@ -450,9 +450,12 @@
       applyAll();
     });
 
+    const navControls = document.querySelector(".nav-controls");
     const navInner = document.querySelector(".navbar-inner");
     const topInner = document.querySelector(".topbar-inner");
-    if (navInner) {
+    if (navControls) {
+      navControls.appendChild(btn);
+    } else if (navInner) {
       navInner.appendChild(btn);
     } else if (topInner) {
       const ytBar = topInner.querySelector(".yt-links-bar");

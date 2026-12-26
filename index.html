@@ -85,9 +85,17 @@
       letter-spacing: 0.06em;
     }
 
-    .nav-search {
-      flex: 0 1 320px;
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 1 420px;
       width: 100%;
+    }
+
+    .nav-search {
+      flex: 1 1 auto;
+      min-width: 0;
       position: relative;
     }
 
@@ -520,7 +528,8 @@
         gap: 8px;
       }
       #chefClockMount { width: 100%; }
-      .nav-search { flex: 1 1 auto; }
+      .nav-controls { flex: 1 1 auto; gap: 8px; }
+      .nav-search { flex: 1 1 auto; min-width: 0; }
       .nav-search input {
         padding: 8px 14px 8px 34px;
         font-size: 13px;
@@ -612,9 +621,11 @@
   <header class="navbar">
     <div class="navbar-inner">
       <div id="chefClockMount"></div>
-      <div class="nav-search">
-        <span class="nav-search-icon">🔍</span>
-        <input id="searchInput" type="search" placeholder="Search 关键字（佛卡夏 / Focaccia / 蒜香）..." />
+      <div class="nav-controls">
+        <div class="nav-search">
+          <span class="nav-search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="Search 关键字（佛卡夏 / Focaccia / 蒜香）..." />
+        </div>
       </div>
     </div>
   </header>
