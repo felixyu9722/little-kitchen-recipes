@@ -1,5 +1,4 @@
-// Felix Yu · Little Kitchen Team 食谱目录数据
-// 以后新增食谱，只需在 recipes/<slug>/ 放好 index.html 与 cover.webp，再在这里追加一条即可
+// Felix Yu · Little Kitchen Team 食谱目录数据（支持中英双语 CH / EN）
 window.RECIPES_DATA = [
   {
     id: "focaccia",
@@ -7,16 +6,23 @@ window.RECIPES_DATA = [
     titleEn: "Roasted Garlic & Rosemary Focaccia Bread",
     originCode: "IT",
     originName: "意大利 Italy",
+    originNameEn: "Italy",
     subtitle: "外脆内软、免揉高水合（No-Knead High Hydration）、满屋蒜香的意式经典扁面包",
+    subtitleEn: "Crispy golden crust, airy honeycomb crumb, 80% high-hydration no-knead dough with sweet roasted garlic confit.",
     category: "烘焙面包 Bakery",
+    categoryEn: "Bakery",
     difficulty: "新手友好 Beginner",
+    difficultyEn: "Beginner Friendly",
     totalTime: "约 2 小时 (~2 hrs)",
+    totalTimeEn: "~2 hours",
     servings: "1 大盘 · 500g 面粉",
+    servingsEn: "1 Sheet Pan · 500g Flour",
     image: "recipes/focaccia/cover.webp",
     pageUrl: "recipes/focaccia/index.html",
     youtubeUrl: "https://www.youtube.com/watch?v=BfF48Lmtg14",
     youtubeTitle: "如何烤出你吃过最好吃的佛卡夏面包！",
-    tags: ["免揉 No-Knead", "80% 高水合 Hydration", "油封烤蒜 Garlic Confit", "素食友好 Vegetarian"]
+    tags: ["免揉 No-Knead", "80% 高水合 Hydration", "油封烤蒜 Garlic Confit", "素食友好 Vegetarian"],
+    tagsEn: ["No-Knead", "80% Hydration", "Garlic Confit", "Vegetarian"]
   },
   {
     id: "fruitcake",
@@ -24,16 +30,23 @@ window.RECIPES_DATA = [
     titleEn: "Soft & Moist Mixed Fruit Butter Cake (Rum / Alcohol-Free)",
     originCode: "GB",
     originName: "英国 UK",
+    originNameEn: "United Kingdom",
     subtitle: "奶香浓郁、杂果均匀不沉底、不卡油不腻口；支持低糖版（Less Sugar）与朗姆香精无酒精替代",
+    subtitleEn: "Rich buttery crumb with evenly suspended dried fruits (zero sinking!). Toggle Less Sugar & Alcohol-Free Rum Flavour.",
     category: "蛋糕甜点 Cakes",
+    categoryEn: "Cakes",
     difficulty: "进阶友好 Intermediate",
+    difficultyEn: "Intermediate",
     totalTime: "约 1.5 小时（不含泡果干）",
+    totalTimeEn: "~1.5 hrs (excl. soaking)",
     servings: "1 个 7–8 寸模 · 250g 面粉",
+    servingsEn: "1× 7–8\" Tin · 250g Flour",
     image: "recipes/fruitcake/cover.webp",
     pageUrl: "recipes/fruitcake/index.html",
     youtubeUrl: "https://www.youtube.com/watch?v=Ue9rdRmEq0U",
     youtubeTitle: "杂果牛油蛋糕（少甜不沉底）+ 2 部朗姆酒果干参考视频",
-    tags: ["低糖可选 Less Sugar", "无酒精替代 Rum Flavour", "不沉底", "圣诞经典 Christmas"]
+    tags: ["低糖可选 Less Sugar", "无酒精替代 Rum Flavour", "不沉底", "圣诞经典 Christmas"],
+    tagsEn: ["Less Sugar", "Alcohol-Free Option", "No-Sink Fruits", "Christmas Classic"]
   },
   {
     id: "panettone",
@@ -41,16 +54,23 @@ window.RECIPES_DATA = [
     titleEn: "Italian Christmas Panettone Bread (Easy & Biga Methods)",
     originCode: "IT",
     originName: "意大利 Italy",
+    originNameEn: "Italy",
     subtitle: "被称为“面包界爱马仕”的圣诞高顶甜面包！蛋黄橙香浓郁、云朵手撕拉丝，一键切换简易家庭版与传统 Biga 进阶版",
+    subtitleEn: "Iconic tall Milanese Christmas bread with feathery pull-apart crumb and fresh orange zest. Switch between Easy Home & Biga.",
     category: "烘焙面包 Bakery",
+    categoryEn: "Bakery",
     difficulty: "进阶挑战 Intermediate+",
+    difficultyEn: "Intermediate+",
     totalTime: "简易 3.5 小时 / Biga 隔夜",
+    totalTimeEn: "Easy 3.5h / Biga Overnight",
     servings: "2 个中号纸模 · 300g 面粉",
+    servingsEn: "2 Medium Molds · 300g Flour",
     image: "recipes/panettone/cover.webp",
     pageUrl: "recipes/panettone/index.html",
     youtubeUrl: "https://www.youtube.com/watch?v=UgUrbnVUGek",
     youtubeTitle: "潘娜托尼（5 部参考教学：阿栗超简易版 / 鲜橙版 & 传统 Biga 进阶版）",
-    tags: ["手撕拉丝 Cotton Crumb", "比加种 Biga", "鲜橙果干", "圣诞经典 Christmas"]
+    tags: ["手撕拉丝 Cotton Crumb", "比加种 Biga", "鲜橙果干", "圣诞经典 Christmas"],
+    tagsEn: ["Cotton Crumb", "Biga Option", "Fresh Citrus", "Christmas Classic"]
   },
   {
     id: "madeleine",
@@ -58,16 +78,23 @@ window.RECIPES_DATA = [
     titleEn: "French Classic Madeleines (Orange / Honey Lemon)",
     originCode: "FR",
     originName: "法国 France",
+    originNameEn: "France",
     subtitle: "外酥内润、鼓出标志性高耸“小肚脐”的法式常温小蛋糕！附平价好用模具选购指南，一键切换焦化黄油与双柑橘风味",
+    subtitleEn: "Crisp scalloped edges, tender honey-citrus crumb & iconic tall belly hump. Switch Brown Butter & Orange/Lemon.",
     category: "蛋糕甜点 Cakes",
+    categoryEn: "Cakes",
     difficulty: "新手友好 Beginner",
+    difficultyEn: "Beginner Friendly",
     totalTime: "操作 15 分钟 + 冷藏 1h + 烤 11 分钟",
+    totalTimeEn: "15m prep + 1h chill + 11m bake",
     servings: "12 颗标准贝壳 · 100g 面粉",
+    servingsEn: "12 Shells · 100g Flour",
     image: "recipes/madeleine/cover.webp",
     pageUrl: "recipes/madeleine/index.html",
     youtubeUrl: "https://www.youtube.com/watch?v=32E7XMNyPMA",
     youtubeTitle: "法式玛德莲（3 部精选：柑橘香橙 / 常温经典 / 平价模具蜂蜜柠檬）",
-    tags: ["常温小蛋糕", "高耸小肚脐 Hump", "焦化黄油", "免打发新手友好"]
+    tags: ["常温小蛋糕", "高耸小肚脐 Hump", "焦化黄油", "免打发新手友好"],
+    tagsEn: ["Tea Cake", "Tall Hump", "Brown Butter", "No Mixer Needed"]
   },
   {
     id: "buttercake",
@@ -75,16 +102,23 @@ window.RECIPES_DATA = [
     titleEn: "Classic Moist Butter Cake / Kek Mentega",
     originCode: "MY",
     originName: "马来西亚 Malaysia",
+    originNameEn: "Malaysia",
     subtitle: "满屋纯正牛油奶香、细密绵润不干噎！整合 4 部高口碑教学，一键切换「分蛋松软法」与「经典糖油法」及清新柠檬风味",
+    subtitleEn: "Fragrant, velvety Nanyang-style Kek Mentega. Toggle Separated-Egg Meringue for cloud-soft crumb or Classic Creaming.",
     category: "蛋糕甜点 Cakes",
+    categoryEn: "Cakes",
     difficulty: "新手友好 Beginner",
+    difficultyEn: "Beginner Friendly",
     totalTime: "操作 20 分钟 + 烘烤 45–50 分钟",
+    totalTimeEn: "20m prep + 45–50m bake",
     servings: "1 个 7–8 寸方模 · 200g 面粉",
+    servingsEn: "1× 7–8\" Square Pan · 200g Flour",
     image: "recipes/buttercake/cover.webp",
     pageUrl: "recipes/buttercake/index.html",
     youtubeUrl: "https://www.youtube.com/watch?v=d2S0uICHyWA",
     youtubeTitle: "经典牛油蛋糕（4 部精选：分蛋松软 / Kathrine Kwa / Che Nom / 韩式柠檬）",
-    tags: ["古早味 Kek Mentega", "分蛋松软", "糖油法", "纯正奶香"]
+    tags: ["古早味 Kek Mentega", "分蛋松软", "糖油法", "纯正奶香"],
+    tagsEn: ["Kek Mentega", "Separated-Egg", "Creaming Method", "Pure Butter"]
   },
   {
     id: "snowball",
@@ -92,15 +126,22 @@ window.RECIPES_DATA = [
     titleEn: "Melt-in-Mouth Snowball Cookies / Kuih Momo / Biskut Suji",
     originCode: "MY",
     originName: "马来西亚 Malaysia",
+    originNameEn: "Malaysia",
     subtitle: "圣诞与农历新年通杀的超人气无蛋小饼干！一键切换「南洋4材料莫莫饼」「圣诞核桃雪球」「传统酥油 Suji Arab」三种经典做法",
+    subtitleEn: "Eggless melt-in-mouth festive cookies! Switch between 4-Ingredient CNY Kuih Momo, Christmas Walnut, and Ghee Suji Arab.",
     category: "饼干甜点 Cookies",
+    categoryEn: "Cookies",
     difficulty: "零失败新手 Super Easy",
+    difficultyEn: "Super Easy",
     totalTime: "操作 15 分钟 + 烘烤 18–20 分钟",
+    totalTimeEn: "15m prep + 18–20m bake",
     servings: "约 30 颗 · 200g 面粉",
+    servingsEn: "~30 Cookies · 200g Flour",
     image: "recipes/snowball/cover.webp",
     pageUrl: "recipes/snowball/index.html",
     youtubeUrl: "https://www.youtube.com/watch?v=5y98RJaoQP0",
     youtubeTitle: "雪球饼干 / 莫莫饼 / Biskut Suji Arab（精选 3 部不重复代表教学）",
-    tags: ["无蛋 Eggless", "入口即化", "新年年饼 CNY", "圣诞甜点 Christmas"]
+    tags: ["无蛋 Eggless", "入口即化", "新年年饼 CNY", "圣诞甜点 Christmas"],
+    tagsEn: ["Eggless", "Melt-in-Mouth", "CNY Cookies", "Christmas"]
   }
 ];

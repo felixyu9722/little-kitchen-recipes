@@ -211,27 +211,29 @@
   }
 
   function updateUI() {
+    const isEn = window.getKitchenLang && window.getKitchenLang() === "en";
     const track = PLAYLIST[state.index];
-    titleEl.textContent = `${state.index + 1}/${PLAYLIST.length} ${track.zh}`;
+    titleEl.textContent = `${state.index + 1}/${PLAYLIST.length} ${isEn ? track.title : track.zh}`;
     titleEl.title = track.title;
 
     if (!audio.paused) {
       widget.classList.add("playing");
       widget.classList.remove("waiting");
       playBtn.textContent = "⏸";
-      subEl.textContent = track.title;
+      subEl.textContent = isEn ? "Playing · Bakery BGM" : track.title;
     } else if (waitingForGesture && !state.pausedByUser) {
       widget.classList.remove("playing");
       widget.classList.add("waiting");
       playBtn.textContent = "▶";
-      subEl.textContent = "轻触任意处开启音乐";
+      subEl.textContent = isEn ? "Tap anywhere for music" : "轻触任意处开启音乐";
     } else {
       widget.classList.remove("playing", "waiting");
       playBtn.textContent = "▶";
-      subEl.textContent = "已暂停 · 点击播放";
+      subEl.textContent = isEn ? "Paused · Click to play" : "已暂停 · 点击播放";
     }
     muteBtn.textContent = audio.muted ? "🔇" : "🔊";
   }
+  window.addEventListener("felix-lang-change", updateUI);
 
   function loadTrack(idx, seekSec) {
     state.index = ((idx % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;

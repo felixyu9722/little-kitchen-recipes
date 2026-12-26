@@ -663,6 +663,7 @@
   <script src="kitchen-fx.js"></script>
   <script src="kitchen-tools.js"></script>
   <script src="kitchen-bgm.js"></script>
+  <script src="kitchen-i18n.js"></script>
   <script>
     const recipes = window.RECIPES_DATA || [];
     const grid = document.getElementById("recipeGrid");
@@ -672,9 +673,17 @@
     let activeCategory = "全部 All";
     const categories = ["全部 All", ...new Set(recipes.map(r => r.category))];
 
+    function getCatLabel(cat, isEn) {
+      if (!isEn) return cat;
+      if (cat === "全部 All") return "All";
+      const sample = recipes.find(r => r.category === cat);
+      return (sample && sample.categoryEn) || cat;
+    }
+
     function renderFilters() {
+      const isEn = window.getKitchenLang && window.getKitchenLang() === "en";
       filtersEl.innerHTML = categories.map(cat => `
-        <button class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
+        <button class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${getCatLabel(cat, isEn)}</button>
       `).join("");
 
       filtersEl.querySelectorAll(".filter-btn").forEach(btn => {
@@ -699,48 +708,66 @@
     };
 
     function renderCards() {
+      const isEn = window.getKitchenLang && window.getKitchenLang() === "en";
       const q = searchInput.value.trim().toLowerCase();
       const list = recipes.filter(r => {
         const matchCat = activeCategory === "全部 All" || r.category === activeCategory;
-        const hay = `${r.title} ${r.titleEn || ""} ${r.originName || ""} ${r.subtitle} ${r.category} ${(r.tags || []).join(" ")}`.toLowerCase();
+        const hay = `${r.title} ${r.titleEn || ""} ${r.originName || ""} ${r.originNameEn || ""} ${r.subtitle} ${r.subtitleEn || ""} ${r.category} ${(r.tags || []).join(" ")} ${(r.tagsEn || []).join(" ")}`.toLowerCase();
         const matchQ = !q || hay.includes(q);
         return matchCat && matchQ;
       });
 
       if (!list.length) {
-        grid.innerHTML = `<div class="empty">没有找到匹配的食谱，试试换个中英文关键词。</div>`;
+        grid.innerHTML = `<div class="empty">${isEn ? "No matching recipes found. Try another keyword." : "没有找到匹配的食谱，试试换个中英文关键词。"}</div>`;
         return;
       }
 
-      grid.innerHTML = list.map(r => `
+      grid.innerHTML = list.map(r => {
+        const mainTitle = isEn ? (r.titleEn || r.title) : r.title;
+        const subTitle = isEn ? r.title : (r.titleEn || "");
+        const desc = isEn ? (r.subtitleEn || r.subtitle) : r.subtitle;
+        const catTxt = isEn ? (r.categoryEn || r.category) : r.category;
+        const origTxt = isEn ? (r.originNameEn || r.originName) : r.originName;
+        const timeTxt = isEn ? (r.totalTimeEn || r.totalTime) : r.totalTime;
+        const diffTxt = isEn ? (r.difficultyEn || r.difficulty) : r.difficulty;
+        const servTxt = isEn ? (r.servingsEn || r.servings) : r.servings;
+        const tagsArr = isEn ? (r.tagsEn || r.tags || []) : (r.tags || []);
+        const ctaTxt = isEn ? "View Recipe →" : "进入食谱 →";
+
+        return `
         <article class="card">
           <a class="card-thumb" href="${r.pageUrl}">
-            <img src="${r.image}" alt="${r.title}" loading="lazy" />
-            <span class="card-cat">${r.category}</span>
-            ${r.originCode && FLAG_SVGS[r.originCode] ? `<span class="card-origin" title="发源地 Origin：${r.originName}">${FLAG_SVGS[r.originCode]}<span>${r.originName}</span></span>` : ""}
+            <img src="${r.image}" alt="${mainTitle}" loading="lazy" />
+            <span class="card-cat">${catTxt}</span>
+            ${r.originCode && FLAG_SVGS[r.originCode] ? `<span class="card-origin" title="Origin: ${origTxt}">${FLAG_SVGS[r.originCode]}<span>${origTxt}</span></span>` : ""}
           </a>
           <div class="card-body">
-            <a class="card-title" href="${r.pageUrl}">${r.title}</a>
-            ${r.titleEn ? `<div class="card-title-en">${r.titleEn}</div>` : ""}
-            <p class="card-sub">${r.subtitle}</p>
+            <a class="card-title" href="${r.pageUrl}">${mainTitle}</a>
+            ${subTitle ? `<div class="card-title-en">${subTitle}</div>` : ""}
+            <p class="card-sub">${desc}</p>
             <div class="meta">
-              <span>⏱ ${r.totalTime}</span>
-              <span>🔥 ${r.difficulty}</span>
-              <span>🍽 ${r.servings}</span>
+              <span>⏱ ${timeTxt}</span>
+              <span>🔥 ${diffTxt}</span>
+              <span>🍽 ${servTxt}</span>
             </div>
             <div class="tags">
-              ${(r.tags || []).map(t => `<span class="tag">#${t}</span>`).join("")}
+              ${tagsArr.map(t => `<span class="tag">#${t}</span>`).join("")}
             </div>
             <div class="actions">
-              <a class="btn btn-primary" href="${r.pageUrl}">进入食谱 →</a>
+              <a class="btn btn-primary" href="${r.pageUrl}">${ctaTxt}</a>
               <a class="btn btn-yt" href="${r.youtubeUrl}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
             </div>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     searchInput.addEventListener("input", renderCards);
+    window.addEventListener("felix-lang-change", () => {
+      renderFilters();
+      renderCards();
+    });
     renderFilters();
     renderCards();
 

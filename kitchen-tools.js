@@ -519,6 +519,7 @@
     const weekdays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
     function updateChefClock() {
+      const isEn = window.getKitchenLang && window.getKitchenLang() === "en";
       const now = new Date();
       const h = now.getHours();
       const m = String(now.getMinutes()).padStart(2, "0");
@@ -526,20 +527,25 @@
       const hh = String(h).padStart(2, "0");
 
       let icon = "👨‍🍳";
-      let greet = "小厨师开工啦 · Cook & Share";
-      if (h >= 5 && h < 11) { icon = "🥐"; greet = "早安小厨师 · 烘焙好时光"; }
-      else if (h >= 11 && h < 14) { icon = "🍳"; greet = "午间开火 · 香气四溢"; }
-      else if (h >= 14 && h < 17) { icon = "🧁"; greet = "下午茶点 · 揉面放松中"; }
-      else if (h >= 17 && h < 22) { icon = "🍲"; greet = "晚餐飘香 · 暖胃时刻"; }
-      else { icon = "🐱"; greet = "深夜小厨房 · 喵大厨值班"; }
+      let greet = isEn ? "Little Chef Ready · Cook & Share" : "小厨师开工啦 · Cook & Share";
+      if (h >= 5 && h < 11) { icon = "🥐"; greet = isEn ? "Good Morning · Baking Time" : "早安小厨师 · 烘焙好时光"; }
+      else if (h >= 11 && h < 14) { icon = "🍳"; greet = isEn ? "Lunchtime · Kitchen Firing Up" : "午间开火 · 香气四溢"; }
+      else if (h >= 14 && h < 17) { icon = "🧁"; greet = isEn ? "Afternoon Tea · Happy Baking" : "下午茶点 · 揉面放松中"; }
+      else if (h >= 17 && h < 22) { icon = "🍲"; greet = isEn ? "Dinner Time · Warm & Cozy" : "晚餐飘香 · 暖胃时刻"; }
+      else { icon = "🐱"; greet = isEn ? "Late Night · Cat Chef On Duty" : "深夜小厨房 · 喵大厨值班"; }
 
       iconEl.textContent = icon;
       greetEl.textContent = greet;
-      dateEl.textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${weekdays[now.getDay()]}`;
+      if (isEn) {
+        dateEl.textContent = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+      } else {
+        dateEl.textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${weekdays[now.getDay()]}`;
+      }
       timeEl.textContent = `${hh}:${m}:${s}`;
     }
     updateChefClock();
     setInterval(updateChefClock, 1000);
+    window.addEventListener("felix-lang-change", updateChefClock);
   }
 
   /* =========================================================
